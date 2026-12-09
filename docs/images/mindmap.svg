@@ -109,7 +109,7 @@ text { font-family: 'Segoe UI','Helvetica Neue',Arial,sans-serif; }
 <circle cx="964" cy="735" r="3" fill="#14213D"/><text class="leaf" x="974" y="739">model.joblib (full pipeline)</text>
 <circle cx="964" cy="757" r="3" fill="#14213D"/><text class="leaf" x="974" y="761">predict.py · validated inputs</text>
 <circle cx="964" cy="779" r="3" fill="#14213D"/><text class="leaf" x="974" y="783">FastAPI /predict + dashboard</text>
-<circle cx="964" cy="801" r="3" fill="#14213D"/><text class="leaf" x="974" y="805">34 tests · CI · Docker</text>
+<circle cx="964" cy="801" r="3" fill="#14213D"/><text class="leaf" x="974" y="805">34 tests · lint · Docker</text>
 <rect x="750.0" y="742.0" width="176" height="46" rx="23" fill="#14213D" filter="url(#sh)"/>
 <text class="pill" x="838" y="770" text-anchor="middle">Deployment</text></g>
 <circle class="ring" cx="600" cy="455" r="118"/><circle class="ring b" cx="600" cy="455" r="118"/>

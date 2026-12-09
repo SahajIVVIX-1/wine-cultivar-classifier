@@ -2,7 +2,6 @@
 
 <img src="docs/images/banner.svg" alt="Wine Cultivar Classification: leakage-safe multiclass learning on 13 chemical measurements" width="100%">
 
-[![CI](https://github.com/SahajIVVIX-1/wine-cultivar-classifier/actions/workflows/ci.yml/badge.svg)](https://github.com/SahajIVVIX-1/wine-cultivar-classifier/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/python-3.12-3776AB?logo=python&logoColor=white)
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-1.9-F7931E?logo=scikitlearn&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-0.166-009688?logo=fastapi&logoColor=white)
@@ -143,7 +142,7 @@
 | **CV macro-F1** | **0.980 ± 0.031** (nested CV 0.979 · 20×5 repeated CV 0.984) |
 | **Held-out test** | **97.2 % accuracy** (35/36, Wilson 95 % CI 85.8–99.5 %) · **macro-F1 0.971** · log-loss 0.074 · ROC-AUC 1.000 |
 | **Scaling effect** | Standardisation lifts KNN macro-F1 from 0.68 to 0.95 at k = 5 |
-| **Deliverables** | `train.py` · `predict.py` · `artifacts/model.joblib` · FastAPI `/predict` · web dashboard · 34 tests · CI · Docker |
+| **Deliverables** | `train.py` · `predict.py` · `artifacts/model.joblib` · FastAPI `/predict` · web dashboard · 34 tests · Docker |
 
 ## Contents
 
@@ -353,9 +352,9 @@ wine-cultivar-classifier/
 │   └── images/                  # README screenshot
 ├── tests/                       # pytest suite
 ├── scripts/build_notebook.py    # Regenerates the notebook from package code
-├── .github/workflows/ci.yml     # Lint, train, test and predict on every push
 ├── Dockerfile · Makefile
 ├── requirements.txt · requirements-dev.txt · pyproject.toml
+├── SECURITY.md
 └── LICENSE
 ```
 
@@ -485,7 +484,7 @@ The full table, including k = 9, 11, 21 and every unscaled k, is in [`artifacts/
 
 * **Determinism:** the split, CV shuffle, models and bootstrap are all seeded. Re-running `train.py` reproduces every number in this README and in the report.
 * **Pinned environment:** `requirements.txt`, tested with Python 3.12.10, scikit-learn 1.9.1, NumPy 2.5.5 and pandas 3.1.2. Versions are also recorded in `artifacts/model_card.json`.
-* **CI:** GitHub Actions lints the code, retrains from scratch, runs the 34 tests and a prediction smoke test on every push.
+* **One-command check:** `make all` (or `python train.py`, then `pytest`, then `ruff check .`) retrains from scratch, runs the 34 tests and lints the code.
 * **Dataset source:** UCI Wine via [`sklearn.datasets.load_wine`](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_wine.html), bundled with scikit-learn, so no download is needed. Original: [UCI ML Repository #109](https://archive.ics.uci.edu/dataset/109/wine).
 
 ## 🤖 AI assistance disclosure

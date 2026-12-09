@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 780" width="1200" height="780" role="img" aria-labelledby="t d">
   <title id="t">System architecture</title>
-  <desc id="d">Data flows from scikit-learn's load_wine into the wine_classifier package, which writes the serialized pipeline and results; predict.py, the FastAPI service and the dashboard serve them. Tests and CI guard every layer.</desc>
+  <desc id="d">Data flows from scikit-learn's load_wine into the wine_classifier package, which writes the serialized pipeline and results; predict.py, the FastAPI service and the dashboard serve them. Tests, linting and a reproducible Docker build guard every layer.</desc>
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M0 0L10 5L0 10z" fill="#5B6B8C"/>
@@ -183,11 +183,11 @@
   <!-- ⑤ quality band -->
   <g transform="translate(28,640)">
     <rect width="1144" height="112" rx="14" fill="#14213D"/>
-    <text class="lane" x="20" y="28" fill="#9FB6FF" style="fill:#9FB6FF">⑤ QUALITY GATES (every push)</text>
+    <text class="lane" x="20" y="28" fill="#9FB6FF" style="fill:#9FB6FF">⑤ QUALITY GATES</text>
     <g font-size="13" fill="#E6EAF2">
       <g transform="translate(20,46)"><rect width="200" height="48" rx="10" fill="#FFFFFF" fill-opacity="0.08"/><text x="14" y="21" class="bt wt">34 pytest tests</text><text x="14" y="38" class="bs" style="fill:#AEB9D6">split · leakage · API · CLI</text></g>
       <g transform="translate(236,46)"><rect width="200" height="48" rx="10" fill="#FFFFFF" fill-opacity="0.08"/><text x="14" y="21" class="bt wt">Ruff lint + format</text><text x="14" y="38" class="bs" style="fill:#AEB9D6">pyflakes · isort · bugbear</text></g>
-      <g transform="translate(452,46)"><rect width="200" height="48" rx="10" fill="#FFFFFF" fill-opacity="0.08"/><text x="14" y="21" class="bt wt">GitHub Actions CI</text><text x="14" y="38" class="bs" style="fill:#AEB9D6">lint → train → test → predict</text></g>
+      <g transform="translate(452,46)"><rect width="200" height="48" rx="10" fill="#FFFFFF" fill-opacity="0.08"/><text x="14" y="21" class="bt wt">make all</text><text x="14" y="38" class="bs" style="fill:#AEB9D6">train → test → lint in one step</text></g>
       <g transform="translate(668,46)"><rect width="200" height="48" rx="10" fill="#FFFFFF" fill-opacity="0.08"/><text x="14" y="21" class="bt wt">Docker image</text><text x="14" y="38" class="bs" style="fill:#AEB9D6">python:3.12-slim · non-root</text></g>
       <g transform="translate(884,46)"><rect width="240" height="48" rx="10" fill="#FFFFFF" fill-opacity="0.08"/><text x="14" y="21" class="bt wt">Deterministic run</text><text x="14" y="38" class="bs" style="fill:#AEB9D6">seed 42 · pinned versions · ~20 s</text></g>
     </g>
