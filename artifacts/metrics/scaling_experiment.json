@@ -1,0 +1,187 @@
+{
+  "knn_k": 5,
+  "consistent_rescaling": [
+    {
+      "factor": 0.001,
+      "scaled": false,
+      "test_accuracy": 0.7777777777777778,
+      "predictions_changed_vs_factor_1": 1,
+      "share_changed": 0.027777777777777776
+    },
+    {
+      "factor": 0.001,
+      "scaled": true,
+      "test_accuracy": 0.9722222222222222,
+      "predictions_changed_vs_factor_1": 0,
+      "share_changed": 0.0
+    },
+    {
+      "factor": 0.01,
+      "scaled": false,
+      "test_accuracy": 0.7777777777777778,
+      "predictions_changed_vs_factor_1": 1,
+      "share_changed": 0.027777777777777776
+    },
+    {
+      "factor": 0.01,
+      "scaled": true,
+      "test_accuracy": 0.9722222222222222,
+      "predictions_changed_vs_factor_1": 0,
+      "share_changed": 0.0
+    },
+    {
+      "factor": 0.1,
+      "scaled": false,
+      "test_accuracy": 0.7777777777777778,
+      "predictions_changed_vs_factor_1": 1,
+      "share_changed": 0.027777777777777776
+    },
+    {
+      "factor": 0.1,
+      "scaled": true,
+      "test_accuracy": 0.9722222222222222,
+      "predictions_changed_vs_factor_1": 0,
+      "share_changed": 0.0
+    },
+    {
+      "factor": 1.0,
+      "scaled": false,
+      "test_accuracy": 0.8055555555555556,
+      "predictions_changed_vs_factor_1": 0,
+      "share_changed": 0.0
+    },
+    {
+      "factor": 1.0,
+      "scaled": true,
+      "test_accuracy": 0.9722222222222222,
+      "predictions_changed_vs_factor_1": 0,
+      "share_changed": 0.0
+    },
+    {
+      "factor": 10.0,
+      "scaled": false,
+      "test_accuracy": 0.9444444444444444,
+      "predictions_changed_vs_factor_1": 5,
+      "share_changed": 0.1388888888888889
+    },
+    {
+      "factor": 10.0,
+      "scaled": true,
+      "test_accuracy": 0.9722222222222222,
+      "predictions_changed_vs_factor_1": 0,
+      "share_changed": 0.0
+    },
+    {
+      "factor": 100.0,
+      "scaled": false,
+      "test_accuracy": 0.9166666666666666,
+      "predictions_changed_vs_factor_1": 10,
+      "share_changed": 0.2777777777777778
+    },
+    {
+      "factor": 100.0,
+      "scaled": true,
+      "test_accuracy": 0.9722222222222222,
+      "predictions_changed_vs_factor_1": 0,
+      "share_changed": 0.0
+    },
+    {
+      "factor": 1000.0,
+      "scaled": false,
+      "test_accuracy": 0.8055555555555556,
+      "predictions_changed_vs_factor_1": 12,
+      "share_changed": 0.3333333333333333
+    },
+    {
+      "factor": 1000.0,
+      "scaled": true,
+      "test_accuracy": 0.9722222222222222,
+      "predictions_changed_vs_factor_1": 0,
+      "share_changed": 0.0
+    }
+  ],
+  "train_serve_mismatch_final_model": [
+    {
+      "factor": 0.001,
+      "test_accuracy": 0.7777777777777778,
+      "predictions_changed": 7,
+      "share_changed": 0.19444444444444445,
+      "predicted_class_distribution": {
+        "Cultivar 0": 11,
+        "Cultivar 1": 22,
+        "Cultivar 2": 3
+      }
+    },
+    {
+      "factor": 0.01,
+      "test_accuracy": 0.7777777777777778,
+      "predictions_changed": 7,
+      "share_changed": 0.19444444444444445,
+      "predicted_class_distribution": {
+        "Cultivar 0": 11,
+        "Cultivar 1": 22,
+        "Cultivar 2": 3
+      }
+    },
+    {
+      "factor": 0.1,
+      "test_accuracy": 0.8333333333333334,
+      "predictions_changed": 5,
+      "share_changed": 0.1388888888888889,
+      "predicted_class_distribution": {
+        "Cultivar 0": 11,
+        "Cultivar 1": 20,
+        "Cultivar 2": 5
+      }
+    },
+    {
+      "factor": 1.0,
+      "test_accuracy": 0.9722222222222222,
+      "predictions_changed": 0,
+      "share_changed": 0.0,
+      "predicted_class_distribution": {
+        "Cultivar 0": 12,
+        "Cultivar 1": 15,
+        "Cultivar 2": 9
+      }
+    },
+    {
+      "factor": 10.0,
+      "test_accuracy": 0.2777777777777778,
+      "predictions_changed": 27,
+      "share_changed": 0.75,
+      "predicted_class_distribution": {
+        "Cultivar 0": 0,
+        "Cultivar 1": 0,
+        "Cultivar 2": 36
+      }
+    },
+    {
+      "factor": 100.0,
+      "test_accuracy": 0.2777777777777778,
+      "predictions_changed": 27,
+      "share_changed": 0.75,
+      "predicted_class_distribution": {
+        "Cultivar 0": 0,
+        "Cultivar 1": 0,
+        "Cultivar 2": 36
+      }
+    },
+    {
+      "factor": 1000.0,
+      "test_accuracy": 0.2777777777777778,
+      "predictions_changed": 27,
+      "share_changed": 0.75,
+      "predicted_class_distribution": {
+        "Cultivar 0": 0,
+        "Cultivar 1": 0,
+        "Cultivar 2": 36
+      }
+    }
+  ],
+  "distance_share": {
+    "median_share_proline_raw": 0.9968935297599631,
+    "median_share_color_intensity_raw": 4.334631538191178e-05,
+    "median_share_color_intensity_x1000": 0.9774511676453443
+  }
+}

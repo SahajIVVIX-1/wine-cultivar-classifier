@@ -1,0 +1,445 @@
+{
+  "model": "Logistic Regression",
+  "test_errors": [
+    {
+      "source": "held-out test",
+      "sample_index": 134,
+      "true": 2,
+      "predicted": 1,
+      "probabilities": [
+        0.0071,
+        0.5404,
+        0.4525
+      ],
+      "margin": 0.0879,
+      "nearest_neighbours": [
+        {
+          "index": 135,
+          "label": 2,
+          "distance": 1.737
+        },
+        {
+          "index": 154,
+          "label": 2,
+          "distance": 2.21
+        },
+        {
+          "index": 61,
+          "label": 1,
+          "distance": 2.377
+        },
+        {
+          "index": 92,
+          "label": 1,
+          "distance": 2.505
+        },
+        {
+          "index": 138,
+          "label": 2,
+          "distance": 2.774
+        }
+      ],
+      "most_atypical_features_vs_true_class": {
+        "malic_acid": -2.2,
+        "alcalinity_of_ash": -1.77,
+        "magnesium": -1.34
+      },
+      "logit_drivers_towards_prediction": {
+        "malic_acid": 0.859,
+        "alcohol": 0.58,
+        "ash": 0.496
+      },
+      "features": {
+        "alcohol": 12.51,
+        "malic_acid": 1.24,
+        "ash": 2.25,
+        "alcalinity_of_ash": 17.5,
+        "magnesium": 85.0,
+        "total_phenols": 2.0,
+        "flavanoids": 0.58,
+        "nonflavanoid_phenols": 0.6,
+        "proanthocyanins": 1.25,
+        "color_intensity": 5.45,
+        "hue": 0.75,
+        "od280/od315_of_diluted_wines": 1.51,
+        "proline": 650.0
+      }
+    }
+  ],
+  "cv_out_of_fold_errors": [
+    {
+      "source": "cross-validation (out-of-fold)",
+      "sample_index": 73,
+      "true": 1,
+      "predicted": 0,
+      "probabilities": [
+        0.6542,
+        0.3395,
+        0.0063
+      ],
+      "margin": 0.3147,
+      "nearest_neighbours": [
+        {
+          "index": 25,
+          "label": 0,
+          "distance": 4.118
+        },
+        {
+          "index": 55,
+          "label": 0,
+          "distance": 4.199
+        },
+        {
+          "index": 4,
+          "label": 0,
+          "distance": 4.261
+        },
+        {
+          "index": 35,
+          "label": 0,
+          "distance": 4.444
+        },
+        {
+          "index": 71,
+          "label": 1,
+          "distance": 4.559
+        }
+      ],
+      "most_atypical_features_vs_true_class": {
+        "alcalinity_of_ash": 3.39,
+        "proline": 3.0,
+        "magnesium": 2.59
+      },
+      "logit_drivers_towards_prediction": {
+        "proline": 1.701,
+        "od280/od315_of_diluted_wines": 1.201,
+        "magnesium": 1.148
+      },
+      "features": {
+        "alcohol": 12.99,
+        "malic_acid": 1.67,
+        "ash": 2.6,
+        "alcalinity_of_ash": 30.0,
+        "magnesium": 139.0,
+        "total_phenols": 3.3,
+        "flavanoids": 2.89,
+        "nonflavanoid_phenols": 0.21,
+        "proanthocyanins": 1.96,
+        "color_intensity": 3.35,
+        "hue": 1.31,
+        "od280/od315_of_diluted_wines": 3.5,
+        "proline": 985.0
+      }
+    },
+    {
+      "source": "cross-validation (out-of-fold)",
+      "sample_index": 83,
+      "true": 1,
+      "predicted": 2,
+      "probabilities": [
+        0.0208,
+        0.3192,
+        0.66
+      ],
+      "margin": 0.3408,
+      "nearest_neighbours": [
+        {
+          "index": 165,
+          "label": 2,
+          "distance": 2.198
+        },
+        {
+          "index": 162,
+          "label": 2,
+          "distance": 2.399
+        },
+        {
+          "index": 107,
+          "label": 1,
+          "distance": 2.478
+        },
+        {
+          "index": 92,
+          "label": 1,
+          "distance": 2.491
+        },
+        {
+          "index": 137,
+          "label": 2,
+          "distance": 2.709
+        }
+      ],
+      "most_atypical_features_vs_true_class": {
+        "nonflavanoid_phenols": 2.52,
+        "color_intensity": 2.48,
+        "malic_acid": 1.81
+      },
+      "logit_drivers_towards_prediction": {
+        "nonflavanoid_phenols": 1.196,
+        "malic_acid": 0.904,
+        "od280/od315_of_diluted_wines": 0.65
+      },
+      "features": {
+        "alcohol": 13.05,
+        "malic_acid": 3.86,
+        "ash": 2.32,
+        "alcalinity_of_ash": 22.5,
+        "magnesium": 85.0,
+        "total_phenols": 1.65,
+        "flavanoids": 1.59,
+        "nonflavanoid_phenols": 0.61,
+        "proanthocyanins": 1.62,
+        "color_intensity": 4.8,
+        "hue": 0.84,
+        "od280/od315_of_diluted_wines": 2.01,
+        "proline": 515.0
+      }
+    },
+    {
+      "source": "cross-validation (out-of-fold)",
+      "sample_index": 68,
+      "true": 1,
+      "predicted": 0,
+      "probabilities": [
+        0.4558,
+        0.1566,
+        0.3877
+      ],
+      "margin": 0.0681,
+      "nearest_neighbours": [
+        {
+          "index": 161,
+          "label": 2,
+          "distance": 3.126
+        },
+        {
+          "index": 139,
+          "label": 2,
+          "distance": 3.426
+        },
+        {
+          "index": 135,
+          "label": 2,
+          "distance": 3.562
+        },
+        {
+          "index": 162,
+          "label": 2,
+          "distance": 3.629
+        },
+        {
+          "index": 37,
+          "label": 0,
+          "distance": 3.732
+        }
+      ],
+      "most_atypical_features_vs_true_class": {
+        "proanthocyanins": -2.24,
+        "nonflavanoid_phenols": 1.97,
+        "alcohol": 1.95
+      },
+      "logit_drivers_towards_prediction": {
+        "proanthocyanins": 1.103,
+        "alcalinity_of_ash": 0.976,
+        "alcohol": 0.696
+      },
+      "features": {
+        "alcohol": 13.34,
+        "malic_acid": 0.94,
+        "ash": 2.36,
+        "alcalinity_of_ash": 17.0,
+        "magnesium": 110.0,
+        "total_phenols": 2.53,
+        "flavanoids": 1.3,
+        "nonflavanoid_phenols": 0.55,
+        "proanthocyanins": 0.42,
+        "color_intensity": 3.17,
+        "hue": 1.02,
+        "od280/od315_of_diluted_wines": 1.93,
+        "proline": 750.0
+      }
+    }
+  ],
+  "test_borderline_correct": [
+    {
+      "source": "held-out test (correct, lowest margin)",
+      "sample_index": 130,
+      "true": 2,
+      "predicted": 2,
+      "probabilities": [
+        0.0173,
+        0.3819,
+        0.6008
+      ],
+      "margin": 0.2189,
+      "nearest_neighbours": [
+        {
+          "index": 131,
+          "label": 2,
+          "distance": 2.196
+        },
+        {
+          "index": 133,
+          "label": 2,
+          "distance": 2.593
+        },
+        {
+          "index": 70,
+          "label": 1,
+          "distance": 2.801
+        },
+        {
+          "index": 163,
+          "label": 2,
+          "distance": 2.942
+        },
+        {
+          "index": 170,
+          "label": 2,
+          "distance": 3.318
+        }
+      ],
+      "most_atypical_features_vs_true_class": {
+        "magnesium": 2.18,
+        "malic_acid": -2.08,
+        "nonflavanoid_phenols": -1.9
+      },
+      "logit_drivers_towards_prediction": null,
+      "features": {
+        "alcohol": 12.86,
+        "malic_acid": 1.35,
+        "ash": 2.32,
+        "alcalinity_of_ash": 18.0,
+        "magnesium": 122.0,
+        "total_phenols": 1.51,
+        "flavanoids": 1.25,
+        "nonflavanoid_phenols": 0.21,
+        "proanthocyanins": 0.94,
+        "color_intensity": 4.1,
+        "hue": 0.76,
+        "od280/od315_of_diluted_wines": 1.29,
+        "proline": 630.0
+      }
+    },
+    {
+      "source": "held-out test (correct, lowest margin)",
+      "sample_index": 38,
+      "true": 0,
+      "predicted": 0,
+      "probabilities": [
+        0.6585,
+        0.3402,
+        0.0013
+      ],
+      "margin": 0.3184,
+      "nearest_neighbours": [
+        {
+          "index": 27,
+          "label": 0,
+          "distance": 1.398
+        },
+        {
+          "index": 1,
+          "label": 0,
+          "distance": 1.867
+        },
+        {
+          "index": 37,
+          "label": 0,
+          "distance": 1.937
+        },
+        {
+          "index": 11,
+          "label": 0,
+          "distance": 1.998
+        },
+        {
+          "index": 81,
+          "label": 1,
+          "distance": 2.032
+        }
+      ],
+      "most_atypical_features_vs_true_class": {
+        "ash": -1.5,
+        "color_intensity": -1.49,
+        "od280/od315_of_diluted_wines": -1.31
+      },
+      "logit_drivers_towards_prediction": null,
+      "features": {
+        "alcohol": 13.07,
+        "malic_acid": 1.5,
+        "ash": 2.1,
+        "alcalinity_of_ash": 15.5,
+        "magnesium": 98.0,
+        "total_phenols": 2.4,
+        "flavanoids": 2.64,
+        "nonflavanoid_phenols": 0.28,
+        "proanthocyanins": 1.37,
+        "color_intensity": 3.7,
+        "hue": 1.18,
+        "od280/od315_of_diluted_wines": 2.69,
+        "proline": 1020.0
+      }
+    },
+    {
+      "source": "held-out test (correct, lowest margin)",
+      "sample_index": 121,
+      "true": 1,
+      "predicted": 1,
+      "probabilities": [
+        0.29,
+        0.7075,
+        0.0026
+      ],
+      "margin": 0.4175,
+      "nearest_neighbours": [
+        {
+          "index": 25,
+          "label": 0,
+          "distance": 3.964
+        },
+        {
+          "index": 4,
+          "label": 0,
+          "distance": 4.626
+        },
+        {
+          "index": 127,
+          "label": 1,
+          "distance": 4.893
+        },
+        {
+          "index": 109,
+          "label": 1,
+          "distance": 5.065
+        },
+        {
+          "index": 122,
+          "label": 1,
+          "distance": 5.198
+        }
+      ],
+      "most_atypical_features_vs_true_class": {
+        "flavanoids": 5.11,
+        "color_intensity": 3.52,
+        "ash": 3.48
+      },
+      "logit_drivers_towards_prediction": null,
+      "features": {
+        "alcohol": 11.56,
+        "malic_acid": 2.05,
+        "ash": 3.23,
+        "alcalinity_of_ash": 28.5,
+        "magnesium": 119.0,
+        "total_phenols": 3.18,
+        "flavanoids": 5.08,
+        "nonflavanoid_phenols": 0.47,
+        "proanthocyanins": 1.87,
+        "color_intensity": 6.0,
+        "hue": 0.93,
+        "od280/od315_of_diluted_wines": 3.69,
+        "proline": 465.0
+      }
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "model_name": "Logistic Regression",
+  "description": "Multinomial logistic regression (L2, C=1) on standardised features.",
+  "pipeline_steps": [
+    "scaler: StandardScaler",
+    "clf: LogisticRegression"
+  ],
+  "params": {
+    "C": 1.0
+  },
+  "feature_order": [
+    "alcohol",
+    "malic_acid",
+    "ash",
+    "alcalinity_of_ash",
+    "magnesium",
+    "total_phenols",
+    "flavanoids",
+    "nonflavanoid_phenols",
+    "proanthocyanins",
+    "color_intensity",
+    "hue",
+    "od280/od315_of_diluted_wines",
+    "proline"
+  ],
+  "classes": {
+    "0": "Cultivar 0",
+    "1": "Cultivar 1",
+    "2": "Cultivar 2"
+  },
+  "training_feature_ranges": {
+    "alcohol": {
+      "min": 11.03,
+      "max": 14.83,
+      "mean": 12.971478873239436,
+      "std": 0.802520804337474
+    },
+    "malic_acid": {
+      "min": 0.74,
+      "max": 5.8,
+      "mean": 2.34,
+      "std": 1.1012848717722068
+    },
+    "ash": {
+      "min": 1.36,
+      "max": 3.22,
+      "mean": 2.364859154929578,
+      "std": 0.2683803163541861
+    },
+    "alcalinity_of_ash": {
+      "min": 10.6,
+      "max": 30.0,
+      "mean": 19.625352112676055,
+      "std": 3.3808479489413235
+    },
+    "magnesium": {
+      "min": 70.0,
+      "max": 162.0,
+      "mean": 99.63380281690141,
+      "std": 14.937448239378288
+    },
+    "total_phenols": {
+      "min": 0.98,
+      "max": 3.88,
+      "mean": 2.2737323943661973,
+      "std": 0.621454036408723
+    },
+    "flavanoids": {
+      "min": 0.34,
+      "max": 3.74,
+      "mean": 1.9853521126760565,
+      "std": 0.951951829918335
+    },
+    "nonflavanoid_phenols": {
+      "min": 0.13,
+      "max": 0.63,
+      "mean": 0.36014084507042254,
+      "std": 0.11921127270399523
+    },
+    "proanthocyanins": {
+      "min": 0.42,
+      "max": 3.58,
+      "mean": 1.6002112676056337,
+      "std": 0.5797767585900789
+    },
+    "color_intensity": {
+      "min": 1.28,
+      "max": 13.0,
+      "mean": 4.98964788028169,
+      "std": 2.3349470699935293
+    },
+    "hue": {
+      "min": 0.48,
+      "max": 1.71,
+      "mean": 0.948985915492958,
+      "std": 0.2266466924631266
+    },
+    "od280/od315_of_diluted_wines": {
+      "min": 1.27,
+      "max": 3.92,
+      "mean": 2.6061971830985917,
+      "std": 0.6896496514130465
+    },
+    "proline": {
+      "min": 278.0,
+      "max": 1515.0,
+      "mean": 739.4788732394367,
+      "std": 301.499014225359
+    }
+  },
+  "selection": {
+    "criterion": "highest mean 5-fold CV f1_macro, ties -> lower std -> simpler model",
+    "cv_f1_macro_mean": 0.9796369712159185,
+    "cv_f1_macro_std": 0.030503057155132206,
+    "cv_accuracy_mean": 0.9790640394088669
+  },
+  "test_metrics": {
+    "accuracy": 0.9722222222222222,
+    "balanced_accuracy": 0.9666666666666667,
+    "f1_macro": 0.9709618874773139,
+    "log_loss": 0.07384747399579934,
+    "roc_auc_ovr_macro": 1.0,
+    "accuracy_wilson_95ci": [
+      0.8583028121147521,
+      0.9950795929146393
+    ],
+    "f1_macro_bootstrap_95ci": [
+      0.8931623931623932,
+      1.0
+    ]
+  },
+  "protocol": {
+    "test_size": 0.2,
+    "random_state": 42,
+    "cv": "StratifiedKFold(n_splits=5, shuffle=True, random_state=42)",
+    "trained_on": "training partition only (n=142)"
+  },
+  "dataset_source": "https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_wine.html",
+  "environment": {
+    "python": "3.12.10",
+    "scikit_learn": "1.9.1",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "package_version": "1.0.0"
+  },
+  "created_utc": "2026-12-09T08:09:31Z"
+}

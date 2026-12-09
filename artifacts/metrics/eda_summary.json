@@ -1,0 +1,672 @@
+{
+  "n_samples": 178,
+  "n_features": 13,
+  "n_classes": 3,
+  "target_names": [
+    "class_0",
+    "class_1",
+    "class_2"
+  ],
+  "feature_names": [
+    "alcohol",
+    "malic_acid",
+    "ash",
+    "alcalinity_of_ash",
+    "magnesium",
+    "total_phenols",
+    "flavanoids",
+    "nonflavanoid_phenols",
+    "proanthocyanins",
+    "color_intensity",
+    "hue",
+    "od280/od315_of_diluted_wines",
+    "proline"
+  ],
+  "dtypes": [
+    "float64"
+  ],
+  "missing_values_total": 0,
+  "missing_values_per_feature": {
+    "alcohol": 0,
+    "malic_acid": 0,
+    "ash": 0,
+    "alcalinity_of_ash": 0,
+    "magnesium": 0,
+    "total_phenols": 0,
+    "flavanoids": 0,
+    "nonflavanoid_phenols": 0,
+    "proanthocyanins": 0,
+    "color_intensity": 0,
+    "hue": 0,
+    "od280/od315_of_diluted_wines": 0,
+    "proline": 0
+  },
+  "duplicate_rows": 0,
+  "duplicate_feature_vectors": 0,
+  "class_counts": {
+    "0": 59,
+    "1": 71,
+    "2": 48
+  },
+  "class_proportions": {
+    "0": 0.3315,
+    "1": 0.3989,
+    "2": 0.2697
+  },
+  "imbalance_ratio_max_to_min": 1.479,
+  "majority_class_rate": 0.3989,
+  "first_10_rows": [
+    {
+      "alcohol": 14.23,
+      "malic_acid": 1.71,
+      "ash": 2.43,
+      "alcalinity_of_ash": 15.6,
+      "magnesium": 127.0,
+      "total_phenols": 2.8,
+      "flavanoids": 3.06,
+      "nonflavanoid_phenols": 0.28,
+      "proanthocyanins": 2.29,
+      "color_intensity": 5.64,
+      "hue": 1.04,
+      "od280/od315_of_diluted_wines": 3.92,
+      "proline": 1065.0,
+      "cultivar": 0
+    },
+    {
+      "alcohol": 13.2,
+      "malic_acid": 1.78,
+      "ash": 2.14,
+      "alcalinity_of_ash": 11.2,
+      "magnesium": 100.0,
+      "total_phenols": 2.65,
+      "flavanoids": 2.76,
+      "nonflavanoid_phenols": 0.26,
+      "proanthocyanins": 1.28,
+      "color_intensity": 4.38,
+      "hue": 1.05,
+      "od280/od315_of_diluted_wines": 3.4,
+      "proline": 1050.0,
+      "cultivar": 0
+    },
+    {
+      "alcohol": 13.16,
+      "malic_acid": 2.36,
+      "ash": 2.67,
+      "alcalinity_of_ash": 18.6,
+      "magnesium": 101.0,
+      "total_phenols": 2.8,
+      "flavanoids": 3.24,
+      "nonflavanoid_phenols": 0.3,
+      "proanthocyanins": 2.81,
+      "color_intensity": 5.68,
+      "hue": 1.03,
+      "od280/od315_of_diluted_wines": 3.17,
+      "proline": 1185.0,
+      "cultivar": 0
+    },
+    {
+      "alcohol": 14.37,
+      "malic_acid": 1.95,
+      "ash": 2.5,
+      "alcalinity_of_ash": 16.8,
+      "magnesium": 113.0,
+      "total_phenols": 3.85,
+      "flavanoids": 3.49,
+      "nonflavanoid_phenols": 0.24,
+      "proanthocyanins": 2.18,
+      "color_intensity": 7.8,
+      "hue": 0.86,
+      "od280/od315_of_diluted_wines": 3.45,
+      "proline": 1480.0,
+      "cultivar": 0
+    },
+    {
+      "alcohol": 13.24,
+      "malic_acid": 2.59,
+      "ash": 2.87,
+      "alcalinity_of_ash": 21.0,
+      "magnesium": 118.0,
+      "total_phenols": 2.8,
+      "flavanoids": 2.69,
+      "nonflavanoid_phenols": 0.39,
+      "proanthocyanins": 1.82,
+      "color_intensity": 4.32,
+      "hue": 1.04,
+      "od280/od315_of_diluted_wines": 2.93,
+      "proline": 735.0,
+      "cultivar": 0
+    },
+    {
+      "alcohol": 14.2,
+      "malic_acid": 1.76,
+      "ash": 2.45,
+      "alcalinity_of_ash": 15.2,
+      "magnesium": 112.0,
+      "total_phenols": 3.27,
+      "flavanoids": 3.39,
+      "nonflavanoid_phenols": 0.34,
+      "proanthocyanins": 1.97,
+      "color_intensity": 6.75,
+      "hue": 1.05,
+      "od280/od315_of_diluted_wines": 2.85,
+      "proline": 1450.0,
+      "cultivar": 0
+    },
+    {
+      "alcohol": 14.39,
+      "malic_acid": 1.87,
+      "ash": 2.45,
+      "alcalinity_of_ash": 14.6,
+      "magnesium": 96.0,
+      "total_phenols": 2.5,
+      "flavanoids": 2.52,
+      "nonflavanoid_phenols": 0.3,
+      "proanthocyanins": 1.98,
+      "color_intensity": 5.25,
+      "hue": 1.02,
+      "od280/od315_of_diluted_wines": 3.58,
+      "proline": 1290.0,
+      "cultivar": 0
+    },
+    {
+      "alcohol": 14.06,
+      "malic_acid": 2.15,
+      "ash": 2.61,
+      "alcalinity_of_ash": 17.6,
+      "magnesium": 121.0,
+      "total_phenols": 2.6,
+      "flavanoids": 2.51,
+      "nonflavanoid_phenols": 0.31,
+      "proanthocyanins": 1.25,
+      "color_intensity": 5.05,
+      "hue": 1.06,
+      "od280/od315_of_diluted_wines": 3.58,
+      "proline": 1295.0,
+      "cultivar": 0
+    },
+    {
+      "alcohol": 14.83,
+      "malic_acid": 1.64,
+      "ash": 2.17,
+      "alcalinity_of_ash": 14.0,
+      "magnesium": 97.0,
+      "total_phenols": 2.8,
+      "flavanoids": 2.98,
+      "nonflavanoid_phenols": 0.29,
+      "proanthocyanins": 1.98,
+      "color_intensity": 5.2,
+      "hue": 1.08,
+      "od280/od315_of_diluted_wines": 2.85,
+      "proline": 1045.0,
+      "cultivar": 0
+    },
+    {
+      "alcohol": 13.86,
+      "malic_acid": 1.35,
+      "ash": 2.27,
+      "alcalinity_of_ash": 16.0,
+      "magnesium": 98.0,
+      "total_phenols": 2.98,
+      "flavanoids": 3.15,
+      "nonflavanoid_phenols": 0.22,
+      "proanthocyanins": 1.85,
+      "color_intensity": 7.22,
+      "hue": 1.01,
+      "od280/od315_of_diluted_wines": 3.55,
+      "proline": 1045.0,
+      "cultivar": 0
+    }
+  ],
+  "describe": [
+    {
+      "feature": "alcohol",
+      "count": 178.0,
+      "mean": 13.0006,
+      "std": 0.8118,
+      "min": 11.03,
+      "25%": 12.3625,
+      "50%": 13.05,
+      "75%": 13.6775,
+      "max": 14.83,
+      "cv": 0.0624,
+      "skew": -0.0515,
+      "range": 3.8
+    },
+    {
+      "feature": "malic_acid",
+      "count": 178.0,
+      "mean": 2.3363,
+      "std": 1.1171,
+      "min": 0.74,
+      "25%": 1.6025,
+      "50%": 1.865,
+      "75%": 3.0825,
+      "max": 5.8,
+      "cv": 0.4782,
+      "skew": 1.0397,
+      "range": 5.06
+    },
+    {
+      "feature": "ash",
+      "count": 178.0,
+      "mean": 2.3665,
+      "std": 0.2743,
+      "min": 1.36,
+      "25%": 2.21,
+      "50%": 2.36,
+      "75%": 2.5575,
+      "max": 3.23,
+      "cv": 0.1159,
+      "skew": -0.1767,
+      "range": 1.87
+    },
+    {
+      "feature": "alcalinity_of_ash",
+      "count": 178.0,
+      "mean": 19.4949,
+      "std": 3.3396,
+      "min": 10.6,
+      "25%": 17.2,
+      "50%": 19.5,
+      "75%": 21.5,
+      "max": 30.0,
+      "cv": 0.1713,
+      "skew": 0.213,
+      "range": 19.4
+    },
+    {
+      "feature": "magnesium",
+      "count": 178.0,
+      "mean": 99.7416,
+      "std": 14.2825,
+      "min": 70.0,
+      "25%": 88.0,
+      "50%": 98.0,
+      "75%": 107.0,
+      "max": 162.0,
+      "cv": 0.1432,
+      "skew": 1.0982,
+      "range": 92.0
+    },
+    {
+      "feature": "total_phenols",
+      "count": 178.0,
+      "mean": 2.2951,
+      "std": 0.6259,
+      "min": 0.98,
+      "25%": 1.7425,
+      "50%": 2.355,
+      "75%": 2.8,
+      "max": 3.88,
+      "cv": 0.2727,
+      "skew": 0.0866,
+      "range": 2.9
+    },
+    {
+      "feature": "flavanoids",
+      "count": 178.0,
+      "mean": 2.0293,
+      "std": 0.9989,
+      "min": 0.34,
+      "25%": 1.205,
+      "50%": 2.135,
+      "75%": 2.875,
+      "max": 5.08,
+      "cv": 0.4922,
+      "skew": 0.0253,
+      "range": 4.74
+    },
+    {
+      "feature": "nonflavanoid_phenols",
+      "count": 178.0,
+      "mean": 0.3619,
+      "std": 0.1245,
+      "min": 0.13,
+      "25%": 0.27,
+      "50%": 0.34,
+      "75%": 0.4375,
+      "max": 0.66,
+      "cv": 0.3439,
+      "skew": 0.4502,
+      "range": 0.53
+    },
+    {
+      "feature": "proanthocyanins",
+      "count": 178.0,
+      "mean": 1.5909,
+      "std": 0.5724,
+      "min": 0.41,
+      "25%": 1.25,
+      "50%": 1.555,
+      "75%": 1.95,
+      "max": 3.58,
+      "cv": 0.3598,
+      "skew": 0.5171,
+      "range": 3.17
+    },
+    {
+      "feature": "color_intensity",
+      "count": 178.0,
+      "mean": 5.0581,
+      "std": 2.3183,
+      "min": 1.28,
+      "25%": 3.22,
+      "50%": 4.69,
+      "75%": 6.2,
+      "max": 13.0,
+      "cv": 0.4583,
+      "skew": 0.8686,
+      "range": 11.72
+    },
+    {
+      "feature": "hue",
+      "count": 178.0,
+      "mean": 0.9574,
+      "std": 0.2286,
+      "min": 0.48,
+      "25%": 0.7825,
+      "50%": 0.965,
+      "75%": 1.12,
+      "max": 1.71,
+      "cv": 0.2387,
+      "skew": 0.0211,
+      "range": 1.23
+    },
+    {
+      "feature": "od280/od315_of_diluted_wines",
+      "count": 178.0,
+      "mean": 2.6117,
+      "std": 0.71,
+      "min": 1.27,
+      "25%": 1.9375,
+      "50%": 2.78,
+      "75%": 3.17,
+      "max": 4.0,
+      "cv": 0.2719,
+      "skew": -0.3073,
+      "range": 2.73
+    },
+    {
+      "feature": "proline",
+      "count": 178.0,
+      "mean": 746.8933,
+      "std": 314.9075,
+      "min": 278.0,
+      "25%": 500.5,
+      "50%": 673.5,
+      "75%": 985.0,
+      "max": 1680.0,
+      "cv": 0.4216,
+      "skew": 0.7678,
+      "range": 1402.0
+    }
+  ],
+  "class_means": [
+    {
+      "feature": "alcohol",
+      "Cultivar 0": 13.745,
+      "Cultivar 1": 12.279,
+      "Cultivar 2": 13.154
+    },
+    {
+      "feature": "malic_acid",
+      "Cultivar 0": 2.011,
+      "Cultivar 1": 1.933,
+      "Cultivar 2": 3.334
+    },
+    {
+      "feature": "ash",
+      "Cultivar 0": 2.456,
+      "Cultivar 1": 2.245,
+      "Cultivar 2": 2.437
+    },
+    {
+      "feature": "alcalinity_of_ash",
+      "Cultivar 0": 17.037,
+      "Cultivar 1": 20.238,
+      "Cultivar 2": 21.417
+    },
+    {
+      "feature": "magnesium",
+      "Cultivar 0": 106.339,
+      "Cultivar 1": 94.549,
+      "Cultivar 2": 99.312
+    },
+    {
+      "feature": "total_phenols",
+      "Cultivar 0": 2.84,
+      "Cultivar 1": 2.259,
+      "Cultivar 2": 1.679
+    },
+    {
+      "feature": "flavanoids",
+      "Cultivar 0": 2.982,
+      "Cultivar 1": 2.081,
+      "Cultivar 2": 0.781
+    },
+    {
+      "feature": "nonflavanoid_phenols",
+      "Cultivar 0": 0.29,
+      "Cultivar 1": 0.364,
+      "Cultivar 2": 0.448
+    },
+    {
+      "feature": "proanthocyanins",
+      "Cultivar 0": 1.899,
+      "Cultivar 1": 1.63,
+      "Cultivar 2": 1.154
+    },
+    {
+      "feature": "color_intensity",
+      "Cultivar 0": 5.528,
+      "Cultivar 1": 3.087,
+      "Cultivar 2": 7.396
+    },
+    {
+      "feature": "hue",
+      "Cultivar 0": 1.062,
+      "Cultivar 1": 1.056,
+      "Cultivar 2": 0.683
+    },
+    {
+      "feature": "od280/od315_of_diluted_wines",
+      "Cultivar 0": 3.158,
+      "Cultivar 1": 2.785,
+      "Cultivar 2": 1.684
+    },
+    {
+      "feature": "proline",
+      "Cultivar 0": 1115.712,
+      "Cultivar 1": 519.507,
+      "Cultivar 2": 629.896
+    }
+  ],
+  "discriminative_ranking": [
+    {
+      "rank": 1,
+      "feature": "flavanoids",
+      "anova_F": 224.760551,
+      "anova_p": 0.0,
+      "kruskal_H": 104.608125,
+      "kruskal_p": 0.0,
+      "eta_squared": 0.763815
+    },
+    {
+      "rank": 2,
+      "feature": "proline",
+      "anova_F": 161.459538,
+      "anova_p": 0.0,
+      "kruskal_H": 92.541338,
+      "kruskal_p": 0.0,
+      "eta_squared": 0.699081
+    },
+    {
+      "rank": 3,
+      "feature": "od280/od315_of_diluted_wines",
+      "anova_F": 144.758527,
+      "anova_p": 0.0,
+      "kruskal_H": 84.771393,
+      "kruskal_p": 0.0,
+      "eta_squared": 0.675626
+    },
+    {
+      "rank": 4,
+      "feature": "color_intensity",
+      "anova_F": 103.89734,
+      "anova_p": 0.0,
+      "kruskal_H": 96.294853,
+      "kruskal_p": 0.0,
+      "eta_squared": 0.599186
+    },
+    {
+      "rank": 5,
+      "feature": "alcohol",
+      "anova_F": 98.468093,
+      "anova_p": 0.0,
+      "kruskal_H": 85.394261,
+      "kruskal_p": 0.0,
+      "eta_squared": 0.586231
+    },
+    {
+      "rank": 6,
+      "feature": "hue",
+      "anova_F": 79.531558,
+      "anova_p": 0.0,
+      "kruskal_H": 73.339247,
+      "kruskal_p": 0.0,
+      "eta_squared": 0.533656
+    },
+    {
+      "rank": 7,
+      "feature": "total_phenols",
+      "anova_F": 72.338568,
+      "anova_p": 0.0,
+      "kruskal_H": 73.624842,
+      "kruskal_p": 0.0,
+      "eta_squared": 0.510006
+    },
+    {
+      "rank": 8,
+      "feature": "malic_acid",
+      "anova_F": 29.088066,
+      "anova_p": 0.0,
+      "kruskal_H": 43.78447,
+      "kruskal_p": 0.0,
+      "eta_squared": 0.295047
+    },
+    {
+      "rank": 9,
+      "feature": "alcalinity_of_ash",
+      "anova_F": 27.518692,
+      "anova_p": 0.0,
+      "kruskal_H": 45.285451,
+      "kruskal_p": 0.0,
+      "eta_squared": 0.283643
+    },
+    {
+      "rank": 10,
+      "feature": "proanthocyanins",
+      "anova_F": 23.347278,
+      "anova_p": 0.0,
+      "kruskal_H": 47.39745,
+      "kruskal_p": 0.0,
+      "eta_squared": 0.251459
+    },
+    {
+      "rank": 11,
+      "feature": "nonflavanoid_phenols",
+      "anova_F": 20.76753,
+      "anova_p": 0.0,
+      "kruskal_H": 30.369502,
+      "kruskal_p": 0.0,
+      "eta_squared": 0.230066
+    },
+    {
+      "rank": 12,
+      "feature": "ash",
+      "anova_F": 12.856907,
+      "anova_p": 8e-06,
+      "kruskal_H": 19.203525,
+      "kruskal_p": 6.8e-05,
+      "eta_squared": 0.156112
+    },
+    {
+      "rank": 13,
+      "feature": "magnesium",
+      "anova_F": 9.237633,
+      "anova_p": 0.000171,
+      "kruskal_H": 34.546951,
+      "kruskal_p": 0.0,
+      "eta_squared": 0.117322
+    }
+  ],
+  "top_correlations": [
+    {
+      "feature_a": "total_phenols",
+      "feature_b": "flavanoids",
+      "pearson_r": 0.865
+    },
+    {
+      "feature_a": "flavanoids",
+      "feature_b": "od280/od315_of_diluted_wines",
+      "pearson_r": 0.787
+    },
+    {
+      "feature_a": "total_phenols",
+      "feature_b": "od280/od315_of_diluted_wines",
+      "pearson_r": 0.7
+    },
+    {
+      "feature_a": "flavanoids",
+      "feature_b": "proanthocyanins",
+      "pearson_r": 0.653
+    },
+    {
+      "feature_a": "alcohol",
+      "feature_b": "proline",
+      "pearson_r": 0.644
+    },
+    {
+      "feature_a": "total_phenols",
+      "feature_b": "proanthocyanins",
+      "pearson_r": 0.612
+    },
+    {
+      "feature_a": "hue",
+      "feature_b": "od280/od315_of_diluted_wines",
+      "pearson_r": 0.565
+    },
+    {
+      "feature_a": "malic_acid",
+      "feature_b": "hue",
+      "pearson_r": -0.561
+    }
+  ],
+  "pca_explained_variance_ratio": [
+    0.3579,
+    0.1927
+  ],
+  "scale_ratio_max_std_to_min_std": 2530.3,
+  "figures": {
+    "class_balance": "01_class_balance.png",
+    "distributions": "02_feature_distributions.png",
+    "correlation": "03_correlation_heatmap.png",
+    "feature_scales": "04_feature_scales.png",
+    "discriminative": "05_discriminative_power.png",
+    "pca": "06_pca_projection.png"
+  },
+  "split": {
+    "train_size": 142,
+    "test_size": 36,
+    "train_class_counts": {
+      "0": 47,
+      "1": 57,
+      "2": 38
+    },
+    "test_class_counts": {
+      "0": 12,
+      "1": 14,
+      "2": 10
+    }
+  }
+}
