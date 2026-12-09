@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wine Cultivar Classifier · Leakage-safe multiclass ML</title>
+  <meta name="description" content="Predict the cultivar of a wine from 13 chemical measurements with a cross-validated scikit-learn pipeline. Includes the full experiment: EDA, model comparison, held-out evaluation and a feature-scaling study.">
+  <meta name="theme-color" content="#14213D">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M9 3h14l-1 9a6 6 0 0 1-12 0z' fill='%237A1F3D'/%3E%3Cpath d='M16 18v8m-5 3h10' stroke='%2314213D' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Wine Cultivar Classifier home">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 3h14l-1 9a6 6 0 0 1-12 0z" fill="currentColor" class="glass"/><path d="M16 18v8m-5 3h10" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+        <span>Wine Cultivar Classifier</span>
+      </a>
+      <nav aria-label="Primary">
+        <ul class="nav-links">
+          <li><a href="#predict">Predict</a></li>
+          <li><a href="#results">Results</a></li>
+          <li><a href="#exploration">Exploration</a></li>
+          <li><a href="#scaling">Scaling study</a></li>
+          <li><a href="#errors">Error analysis</a></li>
+          <li><a href="#method">Method</a></li>
+          <li><a href="/docs" class="nav-cta">API docs</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ================================================================ HERO -->
+    <section class="hero" id="top">
+      <div class="container">
+        <p class="eyebrow">Multiclass classification · scikit-learn · FastAPI</p>
+        <h1>Which cultivar is this wine?</h1>
+        <p class="lede">
+          A leakage-safe machine-learning pipeline that recognises one of three Italian wine
+          cultivars from 13 chemical measurements, with every modelling decision made by
+          stratified cross-validation and a held-out test set used exactly once.
+        </p>
+        <div class="kpis" id="kpis" aria-live="polite">
+          <div class="kpi skeleton"></div><div class="kpi skeleton"></div>
+          <div class="kpi skeleton"></div><div class="kpi skeleton"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================= PREDICT -->
+    <section class="section" id="predict" aria-labelledby="predict-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">Live inference</p>
+          <h2 id="predict-title">Predict a cultivar</h2>
+          <p>Enter the 13 measurements, or load a real sample from the held-out test set.
+            The same validation rules as <code>predict.py</code> apply.</p>
+        </header>
+
+        <div class="predict-grid">
+          <form id="predict-form" class="card form-card" novalidate>
+            <div class="sample-bar" role="group" aria-label="Load an example">
+              <span class="muted">Load sample:</span>
+              <button type="button" class="chip" data-sample="0"><i class="dot c0"></i>Cultivar 0</button>
+              <button type="button" class="chip" data-sample="1"><i class="dot c1"></i>Cultivar 1</button>
+              <button type="button" class="chip" data-sample="2"><i class="dot c2"></i>Cultivar 2</button>
+              <button type="button" class="chip chip-warn" data-sample="miss" title="The one held-out sample the model gets wrong">Misclassified</button>
+            </div>
+            <div class="fields" id="fields"></div>
+            <div class="form-actions">
+              <button type="reset" class="btn btn-ghost">Clear</button>
+              <button type="submit" class="btn btn-primary" id="predict-btn">
+                <span class="btn-label">Predict cultivar</span><span class="spinner" aria-hidden="true"></span>
+              </button>
+            </div>
+            <p class="form-error" id="form-error" role="alert"></p>
+          </form>
+
+          <aside class="card result-card" id="result" aria-live="polite" aria-atomic="true">
+            <div class="result-empty">
+              <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 6h20l-1.5 13a8.5 8.5 0 0 1-17 0z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M24 28v11m-7 3h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              <p>Prediction and class probabilities will appear here.</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================= RESULTS -->
+    <section class="section alt" id="results" aria-labelledby="results-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">Tasks 3 &amp; 4</p>
+          <h2 id="results-title">Model comparison and held-out evaluation</h2>
+          <p>All candidates were compared with the same 5-fold <code>StratifiedKFold(shuffle=True, random_state=42)</code>
+            on the 142 training samples. The winner by mean macro-F1 was then scored once on the 36 untouched test samples.</p>
+        </header>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>Cross-validation (training data)</h3>
+            <div class="table-wrap"><table id="cv-table" class="data-table"></table></div>
+            <p class="note">Mean ± standard deviation over 5 folds. <span class="badge">Selected</span> marks the model chosen by CV.</p>
+          </div>
+          <div class="card">
+            <h3>Held-out test set (n = 36)</h3>
+            <div class="table-wrap"><table id="test-table" class="data-table"></table></div>
+            <p class="note" id="test-note"></p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>Confusion matrix · selected model</h3>
+            <div id="confusion" class="confusion" role="table" aria-label="Confusion matrix"></div>
+          </div>
+          <div class="card">
+            <h3>Per-class precision, recall and F1</h3>
+            <div class="table-wrap"><table id="perclass-table" class="data-table"></table></div>
+            <div id="uncertainty" class="callout"></div>
+          </div>
+        </div>
+
+        <div class="figure-grid">
+          <figure class="fig"><img loading="lazy" src="/figures/08_cv_model_comparison.png" alt="Box plots of macro-F1 for each model over the five validation folds"><figcaption>Per-fold macro-F1 for every candidate. Logistic regression and KNN overlap; the baseline and unscaled KNN do not.</figcaption></figure>
+          <figure class="fig"><img loading="lazy" src="/figures/07_knn_k_and_scaling.png" alt="Line chart of KNN cross-validated macro-F1 against k, scaled versus unscaled"><figcaption>KNN neighbourhood size: standardisation lifts macro-F1 by 0.18 at k = 1 and 0.26–0.28 for every k ≥ 3.</figcaption></figure>
+          <figure class="fig"><img loading="lazy" src="/figures/11_test_confidence.png" alt="Bar chart of probability assigned to the true class per test sample"><figcaption>Probability the selected model assigns to the correct cultivar, for each test sample.</figcaption></figure>
+          <figure class="fig"><img loading="lazy" src="/figures/10_per_class_metrics.png" alt="Bar chart of per-class precision, recall and F1"><figcaption>Per-class metrics on the held-out test set.</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= EXPLORATION -->
+    <section class="section" id="exploration" aria-labelledby="eda-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">Task 1</p>
+          <h2 id="eda-title">Exploratory data analysis</h2>
+          <p id="eda-summary">178 samples · 13 numerical features · 3 cultivars.</p>
+        </header>
+        <div class="stat-row" id="eda-stats"></div>
+        <div class="figure-grid">
+          <figure class="fig"><img loading="lazy" src="/figures/01_class_balance.png" alt="Bar chart of samples per cultivar"><figcaption>Cultivar balance: mild imbalance (59 / 71 / 48), handled by stratification and macro-averaged metrics.</figcaption></figure>
+          <figure class="fig wide"><img loading="lazy" src="/figures/02_feature_distributions.png" alt="Class-conditional histograms for proline, flavanoids and colour intensity"><figcaption>Proline isolates cultivar 0, flavanoids order all three cultivars, and colour intensity separates cultivar 1.</figcaption></figure>
+          <figure class="fig"><img loading="lazy" src="/figures/03_correlation_heatmap.png" alt="Correlation heatmap of the 13 features"><figcaption>Strong collinearity among the phenolic features (flavanoids, total phenols, OD280/OD315).</figcaption></figure>
+          <figure class="fig"><img loading="lazy" src="/figures/04_feature_scales.png" alt="Box plots of raw feature values on a log scale"><figcaption>Raw features span roughly four orders of magnitude, which is why KNN needs standardisation.</figcaption></figure>
+          <figure class="fig"><img loading="lazy" src="/figures/05_discriminative_power.png" alt="Bar chart of eta squared per feature"><figcaption>Univariate class separation (η², ANOVA F), computed on the training split only.</figcaption></figure>
+          <figure class="fig"><img loading="lazy" src="/figures/06_pca_projection.png" alt="PCA scatter plot of the three cultivars"><figcaption>Two principal components already separate the cultivars well, so a linear model is a strong candidate.</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================= SCALING -->
+    <section class="section alt" id="scaling" aria-labelledby="scaling-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">Special reasoning question</p>
+          <h2 id="scaling-title">What if colour intensity is recorded on a very different scale?</h2>
+        </header>
+        <div class="grid-2 align-start">
+          <div class="prose">
+            <p><strong>Without scaling,</strong> KNN measures Euclidean distance in raw units.
+              Proline (hundreds to ~1,700) then supplies <span data-bind="share_proline"></span> of the
+              squared distance between two wines, so neighbours are chosen almost by proline alone.
+              Multiply colour intensity by 1,000 and it takes over (<span data-bind="share_ci"></span>),
+              so different neighbours win the vote and predicted classes change.</p>
+            <p><strong>With a <code>StandardScaler</code> inside the pipeline</strong> every feature becomes a
+              z-score, so a consistent change of units (in training <em>and</em> inference) leaves predictions
+              unchanged. Panel A shows this.</p>
+            <p><strong>But scaling is not a cure for a units bug.</strong> If the model was trained on the
+              documented units and a new sample arrives with colour intensity ×10, the stored mean and standard
+              deviation turn it into an extreme z-score. Panel B shows the selected model then predicting
+              <span data-bind="mismatch_summary"></span>. That is why <code>predict.py</code> and the API warn when an
+              input is far outside the training range.</p>
+          </div>
+          <figure class="fig"><img loading="lazy" src="/figures/12_scale_sensitivity.png" alt="Two line charts: accuracy versus colour-intensity scale factor"><figcaption>A: consistent rescaling, raw vs standardised KNN (k = 5). B: train/serve unit mismatch on the final pipeline.</figcaption></figure>
+        </div>
+        <div class="card">
+          <h3>Held-out accuracy by colour-intensity unit factor</h3>
+          <div class="table-wrap"><table id="scaling-table" class="data-table"></table></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================== ERRORS -->
+    <section class="section" id="errors" aria-labelledby="errors-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">Error analysis</p>
+          <h2 id="errors-title">Why the model gets a sample wrong</h2>
+          <p>Each error is explained by its probabilities, its nearest training neighbours in
+            standardised space, the measurements that are atypical for its true cultivar and, for the
+            linear model, the features that pushed the logit toward the wrong class.</p>
+        </header>
+        <div id="error-cards" class="error-grid"></div>
+      </div>
+    </section>
+
+    <!-- ============================================================== METHOD -->
+    <section class="section alt" id="method" aria-labelledby="method-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">Methodology</p>
+          <h2 id="method-title">A leakage-safe workflow</h2>
+        </header>
+        <ol class="flow">
+          <li><span class="step">1</span><h4>Load</h4><p><code>load_wine()</code>: 178 × 13, three classes. No missing values and no duplicates.</p></li>
+          <li><span class="step">2</span><h4>Split once</h4><p>80/20 stratified, <code>random_state=42</code>. The 36 test samples are locked away.</p></li>
+          <li><span class="step">3</span><h4>Pipeline</h4><p><code>StandardScaler → classifier</code>. The scaler is refit inside every CV training fold.</p></li>
+          <li><span class="step">4</span><h4>Cross-validate</h4><p>Baseline, logistic regression and KNN at k ∈ {1…21} on identical stratified folds.</p></li>
+          <li><span class="step">5</span><h4>Select</h4><p>Highest mean CV macro-F1. Nested and repeated CV check robustness.</p></li>
+          <li><span class="step">6</span><h4>Test once</h4><p>Refit on all 142 training samples, then score the test set a single time.</p></li>
+          <li><span class="step">7</span><h4>Serve</h4><p>One <code>joblib</code> pipeline powers <code>predict.py</code> and <code>/predict</code>.</p></li>
+        </ol>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Call the API</h3>
+            <pre class="code" id="curl-snippet"><code>curl -X POST http://127.0.0.1:8000/predict \
+  -H "Content-Type: application/json" \
+  -d @examples/sample_cultivar_0.json</code></pre>
+          </div>
+          <div class="card">
+            <h3>Or the command line</h3>
+            <pre class="code"><code>python predict.py --json examples/sample_cultivar_0.json
+python predict.py 14.1 2.16 2.3 18 105 2.95 3.32 0.22 2.38 5.75 1.25 3.17 1510
+python predict.py --list-features</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Data: UCI Wine (Forina et al.), via <a href="https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_wine.html" rel="noopener">scikit-learn</a>.
+        Built with scikit-learn and FastAPI.</p>
+      <p id="footer-model" class="muted"></p>
+    </div>
+  </footer>
+
+  <dialog id="lightbox" aria-label="Enlarged figure">
+    <button class="lightbox-close" aria-label="Close">×</button>
+    <img alt="">
+    <p class="lightbox-caption"></p>
+  </dialog>
+
+  <script src="/static/js/app.js" defer></script>
+</body>
+</html>
