@@ -1,6 +1,6 @@
 # Scale-Aware Multiclass Classification of Wine Cultivars: A Leakage-Safe Comparison of k-Nearest Neighbours and Logistic Regression
 
-**Technical report · AI/ML Engineer (Fresher) assessment, Set B**<br>
+**Technical report · Wine cultivar classification (Set B)**<br>
 **Author:** SahajS · **Version:** 1.1 · **Date:** December 2026<br>
 **Code and data:** this repository. `python train.py` regenerates every number, table and figure in this report in about 16 seconds.
 
@@ -105,16 +105,16 @@ scores highly. The engineering questions are therefore not *"how high can accura
 
 ### 1.3 How this report maps to the assessment
 
-| Assessment item | Marks | Section |
-|---|---|---|
-| Task 1: data exploration | 15 | §2, §3, Appendices A and B |
-| Task 2: preprocessing and split | 10 | §4.2, §4.3 |
-| Task 3: model development and CV | 15 | §4.4 to §4.7, §5.1 to §5.4 |
-| Task 4: evaluation and error analysis | 15 | §5.5 to §5.8, §6, §7 |
-| Task 5: serialisation and inference | 10 | §9 |
-| Task 6: README and reproducibility | 5 | §12 and the repository README |
-| Special reasoning question | — | §8 |
-| Bonus: FastAPI `/predict` | +5 | §9.4 |
+| Assessment item | Section |
+|---|---|
+| Task 1: data exploration | §2, §3, Appendices A and B |
+| Task 2: preprocessing and split | §4.2, §4.3 |
+| Task 3: model development and CV | §4.4 to §4.7, §5.1 to §5.4 |
+| Task 4: evaluation and error analysis | §5.5 to §5.8, §6, §7 |
+| Task 5: serialisation and inference | §9 |
+| Task 6: README and reproducibility | §12 and the repository README |
+| Special reasoning question | §8 |
+| FastAPI `/predict` | §9.4 |
 
 ---
 
@@ -872,7 +872,7 @@ python predict.py --list-features                                               
 | `examples/batch_example.csv` | Several wines for `--csv` |
 | `examples/examples.json` | All of the above with their true labels (used by the dashboard) |
 
-### 9.4 REST API (bonus)
+### 9.4 REST API
 
 `uvicorn api.main:app` starts a FastAPI service. Swagger documentation is at `/docs`.
 

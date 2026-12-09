@@ -1,4 +1,4 @@
-"""FastAPI /predict endpoint (bonus task)."""
+"""FastAPI /predict endpoint."""
 
 from __future__ import annotations
 

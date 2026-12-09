@@ -66,14 +66,10 @@ FastAPI service and a web dashboard.
 
 ## 1. Assessment brief and compliance
 
-> **AI/ML Engineer (Fresher) technical assessment · Set B: Wine Cultivar Classification.**
+> **Set B: Wine Cultivar Classification.**
 > Build a model that recognises one of three wine cultivars from chemical measurements, with a focus on **multiclass evaluation**
 > and on **the effect of feature scaling on distance-based models**. Deliver data exploration, a leakage-safe training workflow,
 > defensible evaluation, a serialised inference pipeline and a working prediction script.
-
-| Time limit | Total marks | Bonus | Data set | Environment |
-|:---:|:---:|:---:|:---:|:---:|
-| 180 minutes | **70** | +5 for a FastAPI `/predict` | `load_wine()`, 178 × 13, 3 classes | Python ≥ 3.10, CPU only |
 
 ### Mandatory conditions
 
@@ -82,12 +78,12 @@ FastAPI service and a web dashboard.
 | Environment | Python 3.10 or later, standard open-source libraries, no GPU | Python 3.12 (above the minimum) with scikit-learn, pandas, SciPy and FastAPI. CPU only, about 16 s per run | [`requirements.txt`](requirements.txt) |
 | Data split | 80 % / 20 %, stratified, `random_state=42`. Test data used only for final evaluation | One call in `data.split_dataset()`. The test set is scored after the model is selected | [`data.py`](src/wine_classifier/data.py) · `test_split_is_80_20_stratified_and_deterministic` |
 | Validation | 5-fold stratified CV on training data. Fitted preprocessing kept inside CV | `StratifiedKFold(5, shuffle=True, random_state=42)`. The scaler is a `Pipeline` step, refitted per fold | [`evaluation.py`](src/wine_classifier/evaluation.py) · `test_scaler_is_fit_on_training_fold_only` |
-| Integrity | Cite external work, disclose AI assistance, be able to explain the solution | References in the report. Disclosure in [§14](#14-ai-assistance-disclosure) | [Report, references](docs/REPORT.md#references) |
+| Integrity | Cite external work and disclose AI assistance | References in the report. Disclosure in [§14](#14-ai-assistance-disclosure) | [Report, references](docs/REPORT.md#references) |
 
 ### Task-by-task compliance
 
 <details open>
-<summary><b>Task 1 · Data exploration (15 marks)</b></summary>
+<summary><b>Task 1 · Data exploration</b></summary>
 
 | # | Requirement | Delivered | Evidence |
 |---|---|---|---|
@@ -99,7 +95,7 @@ FastAPI service and a web dashboard.
 </details>
 
 <details open>
-<summary><b>Task 2 · Preprocessing and split (10 marks)</b></summary>
+<summary><b>Task 2 · Preprocessing and split</b></summary>
 
 | # | Requirement | Delivered | Evidence |
 |---|---|---|---|
@@ -110,7 +106,7 @@ FastAPI service and a web dashboard.
 </details>
 
 <details open>
-<summary><b>Task 3 · Model development and cross-validation (15 marks)</b></summary>
+<summary><b>Task 3 · Model development and cross-validation</b></summary>
 
 | # | Requirement | Delivered | Evidence |
 |---|---|---|---|
@@ -121,7 +117,7 @@ FastAPI service and a web dashboard.
 </details>
 
 <details open>
-<summary><b>Task 4 · Evaluation and error analysis (15 marks)</b></summary>
+<summary><b>Task 4 · Evaluation and error analysis</b></summary>
 
 | # | Requirement | Delivered | Evidence |
 |---|---|---|---|
@@ -129,12 +125,11 @@ FastAPI service and a web dashboard.
 | 4.2 | Explain macro-F1 and contrast it with accuracy | Equal-weight per-class F1 against frequency-weighted accuracy, illustrated by the baseline (0.389 accuracy, 0.187 macro-F1) | [Report §6.1](docs/REPORT.md#61-macro-f1-versus-accuracy-task-42) |
 | 4.3 | Discuss the uncertainty caused by the small data set | Wilson and bootstrap intervals, 2.8-point granularity, fold variance, selection optimism, statistical power | [Report §6.2](docs/REPORT.md#62-uncertainty-from-the-small-data-set-task-43) |
 | 4.4 | Select the best model using held-out results and CV | Selected on CV, confirmed on test, with a written argument against re-ranking on a one-sample difference | [Report §5.8](docs/REPORT.md#5-results) |
-| ★ | Be ready to explain a misclassification | Every CV and test error explained with probabilities, neighbours, atypical features and logit drivers | [§8](#8-error-analysis) · [Report §7](docs/REPORT.md#7-error-analysis) |
 
 </details>
 
 <details open>
-<summary><b>Task 5 · Model serialisation and inference (10 marks)</b></summary>
+<summary><b>Task 5 · Model serialisation and inference</b></summary>
 
 | # | Requirement | Delivered | Evidence |
 |---|---|---|---|
@@ -145,7 +140,7 @@ FastAPI service and a web dashboard.
 </details>
 
 <details open>
-<summary><b>Task 6 · README and reproducibility (5 marks)</b></summary>
+<summary><b>Task 6 · README and reproducibility</b></summary>
 
 | # | Requirement | Delivered |
 |---|---|---|
@@ -156,21 +151,18 @@ FastAPI service and a web dashboard.
 </details>
 
 <details open>
-<summary><b>Special question · bonus · submission checklist</b></summary>
+<summary><b>Special question, API and deliverables</b></summary>
 
 | Item | Requirement | Delivered |
 |---|---|---|
 | Special question | How might the predicted class change if colour intensity is recorded on a very different scale? | A controlled two-scenario experiment and a written answer: [§7](#7-special-reasoning-question) |
-| Bonus (+5) | A working FastAPI `/predict` endpoint | `POST /predict`, `/predict/batch`, metadata endpoints, Swagger UI and a dashboard: [§4.3](#43-rest-api-bonus) |
+| REST API | A working FastAPI `/predict` endpoint | `POST /predict`, `/predict/batch`, metadata endpoints, Swagger UI and a dashboard: [§4.3](#43-rest-api) |
 | Code | `train.py` or a notebook; `predict.py`; helpers | `train.py`, `predict.py`, the `src/wine_classifier/` package and an executed notebook |
 | Artifacts | `model.joblib` with preprocessing; figures; model-comparison metrics | `artifacts/model.joblib`, 12 figures, `artifacts/metrics/` |
 | Reproducibility | `requirements.txt`, `README.md`, at least one valid example input | Pinned requirements, this README, 7 example files in `examples/` |
 | Delivery | A ZIP or GitHub link; no personal, banking or medical data | This repository; public benchmark data only |
 
 </details>
-
-**Marking scheme.** Data exploration 15 · preprocessing 10 · model development 15 · evaluation 15 · inference and packaging 10 ·
-documentation 5, a total of **70**, plus a bonus of **5**.
 
 ---
 
@@ -322,7 +314,7 @@ A value far outside the training range is accepted but returned with a **units w
 | `2` | Invalid input. The message names the failing value |
 | `3` | Model file not found. Run `python train.py` |
 
-### 4.3 REST API (bonus)
+### 4.3 REST API
 
 ```bash
 uvicorn api.main:app --reload
@@ -551,7 +543,7 @@ wine-cultivar-classifier/
 │   ├── inference.py            Task 5: loading, validation, range warnings, prediction
 │   ├── training.py             Orchestration and artifact writing
 │   └── viz.py                  Shared colour-blind-safe figure style
-├── api/                        Bonus: FastAPI service and dashboard
+├── api/                        FastAPI service and dashboard
 │   ├── main.py                 Endpoints
 │   ├── schemas.py              Pydantic request and response models
 │   └── static/                 Dashboard (HTML, CSS, JavaScript)
