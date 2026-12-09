@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="1200" height="640" role="img" aria-labelledby="t d">
+<title id="t">Leakage-safe evaluation protocol</title>
+<desc id="d">The 178 samples are split once into 142 training and 36 locked test samples. Five stratified folds rotate the validation fold; the scaler is fitted on the four training folds only. The winner is refit on all training data and scored on the test set exactly once.</desc>
+<defs>
+<pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#F3E3EA"/><line x1="0" y1="0" x2="0" y2="8" stroke="#E2B9C9" stroke-width="3"/></pattern>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5B6B8C"/></marker>
+<filter id="sh" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#101828" flood-opacity="0.10"/></filter>
+<style>
+text { font-family: 'Segoe UI','Helvetica Neue',Arial,sans-serif; }
+.h1 { font-size: 24px; font-weight: 700; fill: #14213D; }
+.lead { font-size: 13.5px; fill: #475467; }
+.lab { font-size: 12px; font-weight: 700; letter-spacing: 1.5px; fill: #667085; }
+.seg { font-size: 12px; font-weight: 600; fill: #FFFFFF; }
+.sm { font-size: 12px; fill: #475467; }
+.bt { font-size: 14px; font-weight: 700; fill: #101828; }
+.sc { font-size: 13px; font-weight: 700; fill: #14213D; font-family: Consolas,'Courier New',monospace; }
+.hl { animation: scan 7.5s steps(1) infinite; }
+.flow { fill:none; stroke:#5B6B8C; stroke-width:2; stroke-dasharray:7 6; animation: dash 1.6s linear infinite; }
+@keyframes scan { 0% { transform: translateY(0); } 20% { transform: translateY(46px); } 40% { transform: translateY(92px); } 60% { transform: translateY(138px); } 80% { transform: translateY(184px); } }
+@keyframes dash { to { stroke-dashoffset: -26; } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style></defs>
+<rect width="1200" height="640" rx="18" fill="#F8FAFC" stroke="#E4E7EC"/>
+<text class="h1" x="40" y="50">Leakage-safe evaluation protocol</text>
+<text class="lead" x="40" y="74">Every modelling decision is made inside the training data. The test set is opened exactly once, after the model is chosen.</text>
+<text class="lab" x="40" y="112">STEP 1 · ONE STRATIFIED SPLIT (random_state = 42)</text>
+<rect x="40" y="122" width="880" height="36" rx="8" fill="#14213D"/>
+<text class="seg" x="56" y="145">Training partition · 142 samples (47 / 57 / 38)</text>
+<rect x="936" y="122" width="240" height="36" rx="8" fill="url(#hatch)" stroke="#C94A72" stroke-width="1.5"/>
+<g transform="translate(952,131)"><rect x="2" y="7" width="14" height="11" rx="2" fill="#C94A72"/><path d="M5 7V4.5a4 4 0 0 1 8 0V7" fill="none" stroke="#C94A72" stroke-width="2"/></g>
+<text x="978" y="145" style="font-size:12px;font-weight:700;fill:#7A1F3D">Test · 36 (12 / 14 / 10) · locked</text>
+<text class="lab" x="40" y="196">STEP 2 · 5-FOLD StratifiedKFold(shuffle=True, random_state=42) ON TRAINING DATA</text>
+
+<text class="sm" x="40" y="230" style="font-weight:700;fill:#344054">Fold 1</text>
+<rect x="110.0" y="212" width="156.0" height="28" rx="6" fill="#E69F00" fill-opacity="1"/>
+<text class="seg" x="188.0" y="231" text-anchor="middle">validate</text>
+<rect x="272.0" y="212" width="156.0" height="28" rx="6" fill="#5B7DB1" fill-opacity="0.85"/>
+<text class="seg" x="350.0" y="231" text-anchor="middle">fit</text>
+<rect x="434.0" y="212" width="156.0" height="28" rx="6" fill="#5B7DB1" fill-opacity="0.85"/>
+<text class="seg" x="512.0" y="231" text-anchor="middle">fit</text>
+<rect x="596.0" y="212" width="156.0" height="28" rx="6" fill="#5B7DB1" fill-opacity="0.85"/>
+<text class="seg" x="674.0" y="231" text-anchor="middle">fit</text>
+<rect x="758.0" y="212" width="156.0" height="28" rx="6" fill="#5B7DB1" fill-opacity="0.85"/>
+<text class="seg" x="836.0" y="231" text-anchor="middle">fit</text>
+<text class="sc" x="952" y="231">F1 = 0.932</text>
+<text class="sm" x="1056" y="231">LogReg</text>
+<text class="sm" x="40" y="276" style="font-weight:700;fill:#344054">Fold 2</text>
+<rect x="110.0" y="258" width="156.0" height="28" rx="6" fill="#5B7DB1" fill-opacity="0.85"/>
+<text class="seg" x="188.0" y="277" text-anchor="middle">fit</text>
+<rect x="272.0" y="258" width="156.0" height="28" rx="6" fill="#E69F00" fill-opacity="1"/>
+<text class="seg" x="350.0" y="277" text-anchor="middle">validate</text>
+<rect x="434.0" y="258" width="156.0" height="28" rx="6" fill="#5B7DB1" fill-opacity="0.85"/>
+<text class="seg" x="512.0" y="277" text-anchor="middle">fit</text>
+<rect x="596.0" y="258" width="156.0" height="28" rx="6" fill="#5B7DB1" fill-opacity="0.85"/>
+<text class="seg" x="674.0" y="277" text-anchor="middle">fit</text>
+<rect x="758.0" y="258" width="156.0" height="28" rx="6" fill="#5B7DB1" fill-opacity="0.85"/>
+<text class="seg" x="836.0" y="277" text-anchor="middle">fit</text>
+<text class="sc" x="952" y="277">F1 = 1.000</text>
+<text class="sm" x="1056" y="277">LogReg</text>
+<text class="sm" x="40" y="322" style="font-weight:700;fill:#344054">Fold 3</text>
+<rect x="110.0" y="304" width="156.0" height="28" rx="6" fill="#5B7DB1" fill-opacity="0.85"/>
+<text class="seg" x="188.0" y="323" text-anchor="middle">fit</text>
+<rect x="272.0" y="304" width="156.0" height="28" rx="6" fill="#5B7DB1" fill-opacity="0.85"/>
+<text class="seg" x="350.0" y="323" text-anchor="middle">fit</text>
+<rect x="434.0" y="304" width="156.0" height="28" rx="6" fill="#E69F00" fill-opacity="1"/>
+<text class="seg" x="512.0" y="323" text-anchor="middle">validate</text>
+<rect x="596.0" y="304" width="156.0" height="28" rx="6" fill="#5B7DB1" fill-opacity="0.85"/>
+<text class="seg" x="674.0" y="323" text-anchor="middle">fit</text>
+<rect x="758.0" y="304" width="156.0" height="28" rx="6" fill="#5B7DB1" fill-opacity="0.85"/>
+<text class="seg" x="836.0" y="323" text-anchor="middle">fit</text>
+<text class="sc" x="952" y="323">F1 = 1.000</text>
+<text class="sm" x="1056" y="323">LogReg</text>
+<text class="sm" x="40" y="368" style="font-weight:700;fill:#344054">Fold 4</text>
+<rect x="110.0" y="350" width="156.0" height="28" rx="6" fill="#5B7DB1" fill-opacity="0.85"/>
+<text class="seg" x="188.0" y="369" text-anchor="middle">fit</text>
+<rect x="272.0" y="350" width="156.0" height="28" rx="6" fill="#5B7DB1" fill-opacity="0.85"/>
+<text class="seg" x="350.0" y="369" text-anchor="middle">fit</text>
+<rect x="434.0" y="350" width="156.0" height="28" rx="6" fill="#5B7DB1" fill-opacity="0.85"/>
+<text class="seg" x="512.0" y="369" text-anchor="middle">fit</text>
+<rect x="596.0" y="350" width="156.0" height="28" rx="6" fill="#E69F00" fill-opacity="1"/>
+<text class="seg" x="674.0" y="369" text-anchor="middle">validate</text>
+<rect x="758.0" y="350" width="156.0" height="28" rx="6" fill="#5B7DB1" fill-opacity="0.85"/>
+<text class="seg" x="836.0" y="369" text-anchor="middle">fit</text>
+<text class="sc" x="952" y="369">F1 = 1.000</text>
+<text class="sm" x="1056" y="369">LogReg</text>
+<text class="sm" x="40" y="414" style="font-weight:700;fill:#344054">Fold 5</text>
+<rect x="110.0" y="396" width="156.0" height="28" rx="6" fill="#5B7DB1" fill-opacity="0.85"/>
+<text class="seg" x="188.0" y="415" text-anchor="middle">fit</text>
+<rect x="272.0" y="396" width="156.0" height="28" rx="6" fill="#5B7DB1" fill-opacity="0.85"/>
+<text class="seg" x="350.0" y="415" text-anchor="middle">fit</text>
+<rect x="434.0" y="396" width="156.0" height="28" rx="6" fill="#5B7DB1" fill-opacity="0.85"/>
+<text class="seg" x="512.0" y="415" text-anchor="middle">fit</text>
+<rect x="596.0" y="396" width="156.0" height="28" rx="6" fill="#5B7DB1" fill-opacity="0.85"/>
+<text class="seg" x="674.0" y="415" text-anchor="middle">fit</text>
+<rect x="758.0" y="396" width="156.0" height="28" rx="6" fill="#E69F00" fill-opacity="1"/>
+<text class="seg" x="836.0" y="415" text-anchor="middle">validate</text>
+<text class="sc" x="952" y="415">F1 = 0.967</text>
+<text class="sm" x="1056" y="415">LogReg</text>
+<rect class="hl" x="32" y="206" width="1136" height="40" rx="9" fill="none" stroke="#C94A72" stroke-width="2.2"/>
+<g transform="translate(40,448)">
+<rect width="1136" height="38" rx="10" fill="#FFFFFF" stroke="#E4E7EC"/>
+<rect x="14" y="12" width="14" height="14" rx="3" fill="#5B7DB1"/><text class="sm" x="36" y="24">fit: StandardScaler.fit + model.fit on these 4 folds only</text>
+<rect x="420" y="12" width="14" height="14" rx="3" fill="#E69F00"/><text class="sm" x="442" y="24">validate: transform with the fold's scaler, then score</text>
+<text class="sm" x="820" y="24" style="font-weight:700;fill:#14213D">mean F1 0.980 ± 0.031</text>
+</g>
+<text class="lab" x="40" y="524">STEP 3 · SELECT, REFIT, TEST ONCE</text>
+<rect x="40" y="536" width="250" height="66" rx="12" fill="#FFFFFF" stroke="#D0D5DD" filter="url(#sh)"/>
+<text class="bt" x="58" y="564" style="fill:#101828">Compare 10 candidates</text>
+<text class="sm" x="58" y="586" style="fill:#475467">by mean CV macro-F1 (+ nested CV)</text>
+<path class="flow" d="M294 569 H 324" marker-end="url(#ar)"/>
+<rect x="330" y="536" width="250" height="66" rx="12" fill="#FFFFFF" stroke="#D0D5DD" filter="url(#sh)"/>
+<text class="bt" x="348" y="564" style="fill:#101828">Refit the winner</text>
+<text class="sm" x="348" y="586" style="fill:#475467">on all 142 training rows</text>
+<path class="flow" d="M584 569 H 614" marker-end="url(#ar)"/>
+<rect x="620" y="536" width="250" height="66" rx="12" fill="#FFFFFF" stroke="#D0D5DD" filter="url(#sh)"/>
+<text class="bt" x="638" y="564" style="fill:#101828">Open the test set</text>
+<text class="sm" x="638" y="586" style="fill:#475467">score 36 samples, once</text>
+<path class="flow" d="M874 569 H 904" marker-end="url(#ar)"/>
+<rect x="910" y="536" width="250" height="66" rx="12" fill="#14213D" stroke="#14213D" filter="url(#sh)"/>
+<text class="bt" x="928" y="564" style="fill:#FFFFFF">97.2 % accuracy</text>
+<text class="sm" x="928" y="586" style="fill:#C9D3EA">macro-F1 0.971 · 35 / 36</text>
+</svg>

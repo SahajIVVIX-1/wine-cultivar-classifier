@@ -1,0 +1,195 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 780" width="1200" height="780" role="img" aria-labelledby="t d">
+  <title id="t">System architecture</title>
+  <desc id="d">Data flows from scikit-learn's load_wine into the wine_classifier package, which writes the serialized pipeline and results; predict.py, the FastAPI service and the dashboard serve them. Tests and CI guard every layer.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#5B6B8C"/>
+    </marker>
+    <linearGradient id="hdr" x1="0" x2="1"><stop offset="0" stop-color="#14213D"/><stop offset="1" stop-color="#2C3E6B"/></linearGradient>
+    <filter id="sh" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#101828" flood-opacity="0.10"/></filter>
+    <style>
+      text { font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; }
+      .h1 { font-size: 24px; font-weight: 700; fill: #14213D; }
+      .lead { font-size: 13.5px; fill: #475467; }
+      .lane { font-size: 11.5px; font-weight: 700; letter-spacing: 2px; fill: #667085; }
+      .bt { font-size: 14px; font-weight: 700; fill: #101828; }
+      .bs { font-size: 11.5px; fill: #475467; }
+      .mono { font-family: Consolas, 'Courier New', monospace; font-size: 12.5px; font-weight: 700; fill: #14213D; }
+      .wt { fill: #FFFFFF; }
+      .box { fill: #FFFFFF; stroke: #D0D5DD; stroke-width: 1.2; filter: url(#sh); }
+      .flow { fill: none; stroke: #5B6B8C; stroke-width: 1.8; stroke-dasharray: 7 6; animation: dash 1.6s linear infinite; }
+      .flow.hot { stroke: #C94A72; }
+      .pulse { animation: pulse 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+      @keyframes dash { to { stroke-dashoffset: -26; } }
+      @keyframes pulse { 0%,100% { opacity: .55; } 50% { opacity: 1; } }
+      @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+    </style>
+  </defs>
+
+  <rect width="1200" height="780" rx="18" fill="#F8FAFC" stroke="#E4E7EC"/>
+
+  <text class="h1" x="40" y="50">System architecture</text>
+  <text class="lead" x="40" y="74">One fitted scikit-learn Pipeline travels from cross-validation to every interface, so the model that is evaluated is the model that is served.</text>
+
+  <!-- lane backgrounds -->
+  <g>
+    <rect x="28" y="96" width="196" height="520" rx="14" fill="#EEF2FA"/>
+    <rect x="244" y="96" width="380" height="520" rx="14" fill="#EEF2FA"/>
+    <rect x="644" y="96" width="250" height="520" rx="14" fill="#EEF2FA"/>
+    <rect x="914" y="96" width="258" height="520" rx="14" fill="#EEF2FA"/>
+    <text class="lane" x="44" y="122">① DATA</text>
+    <text class="lane" x="260" y="122">② CORE PACKAGE · src/wine_classifier</text>
+    <text class="lane" x="660" y="122">③ ARTIFACTS</text>
+    <text class="lane" x="930" y="122">④ INTERFACES</text>
+  </g>
+
+  <!-- ① data -->
+  <g>
+    <rect class="box" x="44" y="250" width="164" height="150" rx="12"/>
+    <rect x="44" y="250" width="164" height="38" rx="12" fill="url(#hdr)"/>
+    <rect x="44" y="276" width="164" height="12" fill="url(#hdr)"/>
+    <text class="bt wt" x="58" y="275">UCI Wine</text>
+    <text class="mono" x="58" y="314">load_wine()</text>
+    <text class="bs" x="58" y="336">178 samples</text>
+    <text class="bs" x="58" y="354">13 numeric features</text>
+    <text class="bs" x="58" y="372">3 cultivars (59/71/48)</text>
+    <text class="bs" x="58" y="390">0 missing · 0 duplicates</text>
+  </g>
+  <g>
+    <rect class="box" x="44" y="430" width="164" height="110" rx="12"/>
+    <text class="bt" x="58" y="456">Fixed protocol</text>
+    <text class="bs" x="58" y="478">80/20 stratified split</text>
+    <text class="bs" x="58" y="496">random_state = 42</text>
+    <text class="bs" x="58" y="514">5-fold StratifiedKFold</text>
+    <text class="bs" x="58" y="532">shuffle = True</text>
+  </g>
+
+  <!-- ② core package -->
+  <g>
+    <g transform="translate(260,138)">
+      <rect class="box" width="348" height="54" rx="10"/>
+      <rect width="5" height="54" rx="2" fill="#C94A72"/>
+      <text class="mono" x="18" y="22">training.py</text><text class="bs" x="18" y="41">Orchestrator: runs every stage, writes all artifacts</text>
+    </g>
+    <g transform="translate(260,202)">
+      <rect class="box" width="348" height="54" rx="10"/><rect width="5" height="54" rx="2" fill="#14213D"/>
+      <text class="mono" x="18" y="22">config.py</text><text class="bs" x="18" y="41">Single source of truth: seeds, split, folds, feature order</text>
+    </g>
+    <g transform="translate(260,266)">
+      <rect class="box" width="348" height="54" rx="10"/><rect width="5" height="54" rx="2" fill="#0072B2"/>
+      <text class="mono" x="18" y="22">data.py · eda.py</text><text class="bs" x="18" y="41">Load, split; ANOVA / Kruskal ranking, PCA, 6 EDA figures</text>
+    </g>
+    <g transform="translate(260,330)">
+      <rect class="box" width="348" height="54" rx="10"/><rect width="5" height="54" rx="2" fill="#009E73"/>
+      <text class="mono" x="18" y="22">models.py</text><text class="bs" x="18" y="41">Pipeline(StandardScaler → Dummy | LogReg | KNN k=1…21)</text>
+    </g>
+    <g transform="translate(260,394)">
+      <rect class="box" width="348" height="54" rx="10"/><rect width="5" height="54" rx="2" fill="#E69F00"/>
+      <text class="mono" x="18" y="22">evaluation.py</text><text class="bs" x="18" y="41">CV, selection, nested + repeated CV, CIs, error analysis</text>
+    </g>
+    <g transform="translate(260,458)">
+      <rect class="box" width="348" height="54" rx="10"/><rect width="5" height="54" rx="2" fill="#D55E00"/>
+      <text class="mono" x="18" y="22">scaling.py</text><text class="bs" x="18" y="41">Colour-intensity unit study: consistent vs train/serve</text>
+    </g>
+    <g transform="translate(260,522)">
+      <rect class="box" width="348" height="54" rx="10"/><rect width="5" height="54" rx="2" fill="#6B4FBB"/>
+      <text class="mono" x="18" y="22">inference.py</text><text class="bs" x="18" y="41">Load model, validate 13 inputs, range warnings, predict</text>
+    </g>
+    <!-- orchestration spine -->
+    <path class="flow hot" d="M252 165 V 549" marker-end="url(#arrow)"/>
+  </g>
+
+  <!-- ③ artifacts -->
+  <g>
+    <g transform="translate(660,146)">
+      <rect class="box" width="218" height="74" rx="10" stroke="#C94A72" stroke-width="1.8"/>
+      <text class="mono" x="16" y="26">model.joblib</text>
+      <text class="bs" x="16" y="46">StandardScaler → LogisticRegression</text>
+      <text class="bs" x="16" y="63">4 KB · fitted on 142 rows</text>
+    </g>
+    <g transform="translate(660,236)">
+      <rect class="box" width="218" height="66" rx="10"/>
+      <text class="mono" x="16" y="26">model_card.json</text>
+      <text class="bs" x="16" y="46">feature order · ranges · versions</text>
+    </g>
+    <g transform="translate(660,318)">
+      <rect class="box" width="218" height="66" rx="10"/>
+      <text class="mono" x="16" y="26">metrics/*.json · RESULTS.md</text>
+      <text class="bs" x="16" y="46">CV, test, nested, errors, scaling</text>
+    </g>
+    <g transform="translate(660,400)">
+      <rect class="box" width="218" height="66" rx="10"/>
+      <text class="mono" x="16" y="26">figures/*.png</text>
+      <text class="bs" x="16" y="46">12 publication-style figures</text>
+    </g>
+    <g transform="translate(660,482)">
+      <rect class="box" width="218" height="66" rx="10"/>
+      <text class="mono" x="16" y="26">examples/</text>
+      <text class="bs" x="16" y="46">JSON · CSV · TXT · misclassified</text>
+    </g>
+  </g>
+
+  <!-- ④ interfaces -->
+  <g>
+    <g transform="translate(930,146)">
+      <rect class="box" width="226" height="86" rx="10"/>
+      <circle class="pulse" cx="204" cy="20" r="5" fill="#12B76A"/>
+      <text class="mono" x="16" y="26">predict.py</text>
+      <text class="bs" x="16" y="47">CLI · positional / --json / --csv</text>
+      <text class="bs" x="16" y="65">exit codes 0 · 2 · 3</text>
+    </g>
+    <g transform="translate(930,248)">
+      <rect class="box" width="226" height="104" rx="10"/>
+      <circle class="pulse" cx="204" cy="20" r="5" fill="#12B76A"/>
+      <text class="mono" x="16" y="26">FastAPI service</text>
+      <text class="bs" x="16" y="47">POST /predict · /predict/batch</text>
+      <text class="bs" x="16" y="65">GET /health · /model · /features</text>
+      <text class="bs" x="16" y="83">GET /metrics · /docs (Swagger)</text>
+    </g>
+    <g transform="translate(930,368)">
+      <rect class="box" width="226" height="86" rx="10"/>
+      <circle class="pulse" cx="204" cy="20" r="5" fill="#12B76A"/>
+      <text class="mono" x="16" y="26">Web dashboard</text>
+      <text class="bs" x="16" y="47">live prediction · results · EDA</text>
+      <text class="bs" x="16" y="65">scaling study · error analysis</text>
+    </g>
+    <g transform="translate(930,470)">
+      <rect class="box" width="226" height="86" rx="10"/>
+      <text class="mono" x="16" y="26">Report · Notebook</text>
+      <text class="bs" x="16" y="47">docs/REPORT.md / .pdf</text>
+      <text class="bs" x="16" y="65">notebooks/01_…ipynb</text>
+    </g>
+  </g>
+
+  <!-- flows -->
+  <path class="flow" d="M208 325 H 236" marker-end="url(#arrow)"/>
+  <path class="flow" d="M208 485 C 232 485, 232 230, 258 229" marker-end="url(#arrow)"/>
+  <path class="flow hot" d="M608 165 C 630 165, 636 183, 658 183" marker-end="url(#arrow)"/>
+  <path class="flow" d="M608 293 C 632 293, 636 351, 658 351" marker-end="url(#arrow)"/>
+  <path class="flow" d="M608 421 C 632 421, 636 433, 658 433" marker-end="url(#arrow)"/>
+  <path class="flow" d="M608 485 C 634 485, 636 269, 658 269" marker-end="url(#arrow)"/>
+  <path class="flow hot" d="M878 183 C 902 183, 906 189, 928 189" marker-end="url(#arrow)"/>
+  <path class="flow hot" d="M878 183 C 906 183, 902 300, 928 300" marker-end="url(#arrow)"/>
+  <path class="flow" d="M878 351 C 904 351, 902 411, 928 411" marker-end="url(#arrow)"/>
+  <path class="flow" d="M878 433 C 904 433, 902 513, 928 513" marker-end="url(#arrow)"/>
+  <path class="flow" d="M608 556 H 628 V 604 H 904 V 300 H 926" opacity="0.7" marker-end="url(#arrow)"/>
+  <text class="bs" x="660" y="598" style="font-size:10.5px;fill:#667085">inference.py is imported by predict.py and the API</text>
+
+  <!-- travelling data packet -->
+  <circle r="5" fill="#C94A72">
+    <animateMotion dur="5s" repeatCount="indefinite" path="M126 325 H 252 V 165 H 608 C 630 165, 636 183, 658 183 H 878 C 906 183, 902 300, 928 300"/>
+  </circle>
+
+  <!-- ⑤ quality band -->
+  <g transform="translate(28,640)">
+    <rect width="1144" height="112" rx="14" fill="#14213D"/>
+    <text class="lane" x="20" y="28" fill="#9FB6FF" style="fill:#9FB6FF">⑤ QUALITY GATES (every push)</text>
+    <g font-size="13" fill="#E6EAF2">
+      <g transform="translate(20,46)"><rect width="200" height="48" rx="10" fill="#FFFFFF" fill-opacity="0.08"/><text x="14" y="21" class="bt wt">34 pytest tests</text><text x="14" y="38" class="bs" style="fill:#AEB9D6">split · leakage · API · CLI</text></g>
+      <g transform="translate(236,46)"><rect width="200" height="48" rx="10" fill="#FFFFFF" fill-opacity="0.08"/><text x="14" y="21" class="bt wt">Ruff lint + format</text><text x="14" y="38" class="bs" style="fill:#AEB9D6">pyflakes · isort · bugbear</text></g>
+      <g transform="translate(452,46)"><rect width="200" height="48" rx="10" fill="#FFFFFF" fill-opacity="0.08"/><text x="14" y="21" class="bt wt">GitHub Actions CI</text><text x="14" y="38" class="bs" style="fill:#AEB9D6">lint → train → test → predict</text></g>
+      <g transform="translate(668,46)"><rect width="200" height="48" rx="10" fill="#FFFFFF" fill-opacity="0.08"/><text x="14" y="21" class="bt wt">Docker image</text><text x="14" y="38" class="bs" style="fill:#AEB9D6">python:3.12-slim · non-root</text></g>
+      <g transform="translate(884,46)"><rect width="240" height="48" rx="10" fill="#FFFFFF" fill-opacity="0.08"/><text x="14" y="21" class="bt wt">Deterministic run</text><text x="14" y="38" class="bs" style="fill:#AEB9D6">seed 42 · pinned versions · ~20 s</text></g>
+    </g>
+  </g>
+</svg>

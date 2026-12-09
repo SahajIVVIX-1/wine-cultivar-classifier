@@ -1,8 +1,6 @@
 <div align="center">
 
-# 🍷 Wine Cultivar Classification
-
-**Leakage-safe multiclass classification of three wine cultivars from 13 chemical measurements,<br>with a study of how feature scaling governs distance-based models.**
+<img src="docs/images/banner.svg" alt="Wine Cultivar Classification: leakage-safe multiclass learning on 13 chemical measurements" width="100%">
 
 [![CI](https://github.com/SahajIVVIX-1/wine-cultivar-classifier/actions/workflows/ci.yml/badge.svg)](https://github.com/SahajIVVIX-1/wine-cultivar-classifier/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/python-3.12-3776AB?logo=python&logoColor=white)
@@ -11,15 +9,130 @@
 ![Tests](https://img.shields.io/badge/tests-34%20passing-2EA44F)
 ![License](https://img.shields.io/badge/license-MIT-blue)
 
-[**Technical report**](docs/REPORT.md) · [**Notebook**](notebooks/01_exploration_and_results.ipynb) · [**Results tables**](artifacts/metrics/RESULTS.md) · [**API**](#-rest-api-bonus) · [**Dashboard**](#-web-dashboard)
-
-<img src="docs/images/dashboard.png" alt="Web dashboard of the wine cultivar classifier" width="860">
+[**Assessment brief**](#-assessment-brief-and-how-each-task-is-answered) · [**Technical report**](docs/REPORT.md) · [**Research overview**](#-research-overview) · [**Notebook**](notebooks/01_exploration_and_results.ipynb) · [**Results**](artifacts/metrics/RESULTS.md) · [**API**](#-rest-api-bonus)
 
 </div>
 
 ---
 
+## 📋 Assessment brief and how each task is answered
+
+> **AI/ML Engineer (Fresher) technical assessment · Set B: Wine Cultivar Classification**
+> *Multiclass classification on scaled numerical features.* Build a model that recognises one of three wine cultivars from chemical measurements, with a focus on **multiclass evaluation** and on **the effect of feature scaling on distance-based models**.
+
+| Time limit | Total marks | Bonus | Dataset | Language |
+|:---:|:---:|:---:|:---:|:---:|
+| 180 min | **70** | +5 (FastAPI `/predict`) | `sklearn.datasets.load_wine()`: 178 × 13, 3 classes | Python ≥ 3.10 (this repo: 3.12) |
+
+**Objective.** Deliver a complete, reproducible ML solution: data exploration, a leakage-safe training workflow, defensible evaluation, a serialized inference pipeline and a working prediction script.
+
+**Conditions that apply to every candidate, and how each is met:**
+
+| Condition | Requirement | How it is met | Proof |
+|---|---|---|---|
+| Python | 3.10 or later, standard open-source libraries, no GPU | Python 3.12, scikit-learn, pandas, FastAPI. CPU only, ~20 s run | [`requirements.txt`](requirements.txt) |
+| Splitting | 80 % train / 20 % test, stratified, `random_state=42`; test used only for final evaluation | Split once in `data.split_dataset()`. Test scored once per model after selection | [`src/wine_classifier/data.py`](src/wine_classifier/data.py) |
+| Validation | 5-fold stratified CV on training data; fitted preprocessing kept inside CV | `StratifiedKFold(5, shuffle=True, random_state=42)` with the scaler inside a `Pipeline` | [`evaluation.stratified_cv()`](src/wine_classifier/evaluation.py) · `test_scaler_is_fit_on_training_fold_only` |
+| Integrity | Reference external work; disclose AI help; be able to explain | References in the report. Disclosure [below](#-ai-assistance-disclosure) | [`docs/REPORT.md`](docs/REPORT.md#references) |
+
+<details open>
+<summary><b>Task 1 · Data exploration (15 marks)</b></summary>
+
+| # | Required | Delivered | Where |
+|---|---|---|---|
+| 1.1 | Load the dataset; show the first 10 rows, dataset size and target names | 178 × 13, `class_0/1/2`; first 10 rows printed | [Notebook §1](notebooks/01_exploration_and_results.ipynb) · `eda_summary.json` |
+| 1.2 | Check missing values, duplicates and cultivar balance | 0 missing, 0 duplicate rows or vectors; 59 / 71 / 48 (max/min ratio 1.48) | `eda.overview()` · [Fig. 1](artifacts/figures/01_class_balance.png) |
+| 1.3 | Plot distributions of three chemical features and a correlation heatmap | Class-conditional histograms and KDEs of proline, flavanoids and colour intensity; annotated Pearson heatmap | [Fig. 2](artifacts/figures/02_feature_distributions.png) · [Fig. 3](artifacts/figures/03_correlation_heatmap.png) |
+| 1.4 | Identify discriminating features and explain two observations | ANOVA F, Kruskal–Wallis H and η² ranking on the training split; PCA; scale analysis. ① complementary discriminators (flavanoids η² 0.76, proline → cultivar 0, colour → cultivar 1); ② collinear phenolics (r = 0.87) and a 2,530× spread in feature scale | [Fig. 4–6](artifacts/figures/) · [Report §3](docs/REPORT.md#3-exploratory-data-analysis-task-1) |
+</details>
+
+<details open>
+<summary><b>Task 2 · Preprocessing and split (10 marks)</b></summary>
+
+| # | Required | Delivered | Where |
+|---|---|---|---|
+| 2.1 | 80/20 stratified split, `random_state=42` | 142 train (47 / 57 / 38) / 36 test (12 / 14 / 10); deterministic and tested | `data.split_dataset()` · `test_split_is_80_20_stratified_and_deterministic` |
+| 2.2 | Standardise predictors inside a `Pipeline`; justify why KNN is scale-sensitive | `Pipeline([StandardScaler, clf])` for every model. Proline alone supplies a median **99.7 %** of squared Euclidean distance in raw units | `models.build_pipeline()` · [Report §4.1](docs/REPORT.md#41-leakage-safe-preprocessing-task-2) |
+| 2.3 | Transform parameters learned only from training folds or data | The scaler is refit per CV fold; a unit test compares its μ/σ with the fold's statistics | `test_scaler_is_fit_on_training_fold_only` |
+</details>
+
+<details open>
+<summary><b>Task 3 · Model development and cross-validation (15 marks)</b></summary>
+
+| # | Required | Delivered | Where |
+|---|---|---|---|
+| 3.1 | Train the required baseline and both classifiers | `DummyClassifier(most_frequent)`, `LogisticRegression`, `KNeighborsClassifier` | `models.candidate_models()` |
+| 3.2 | Evaluate at least two KNN `n_neighbors` values with training-data CV | **8 values**: k ∈ {1, 3, 5, 7, 9, 11, 15, 21}, plus an unscaled ablation of each | [Fig. 7](artifacts/figures/07_knn_k_and_scaling.png) |
+| 3.3 | 5-fold `StratifiedKFold(shuffle=True, random_state=42)`; compare scores | Identical folds for all 18 configurations (paired); mean ± sd of 5 metrics; Wilcoxon fold tests; nested and repeated CV | [Fig. 8](artifacts/figures/08_cv_model_comparison.png) · [`cv_results.csv`](artifacts/metrics/cv_results.csv) |
+</details>
+
+<details open>
+<summary><b>Task 4 · Evaluation and error analysis (15 marks)</b></summary>
+
+| # | Required | Delivered | Where |
+|---|---|---|---|
+| 4.1 | Accuracy, per-class precision and recall, macro-F1, a labelled 3 × 3 confusion matrix | Accuracy 0.972 · macro-F1 0.971 · per-class P/R/F1 · counts and row-normalised CM · log-loss · ROC-AUC | [Fig. 9](artifacts/figures/09_confusion_matrix.png) · [`test_metrics.json`](artifacts/metrics/test_metrics.json) |
+| 4.2 | Explain macro-F1 and contrast it with accuracy | Equal-weight per-class F1 vs frequency-weighted accuracy; baseline example (0.389 accuracy vs 0.187 macro-F1) | [Report §6](docs/REPORT.md#6-discussion-of-metrics-and-uncertainty-task-4) |
+| 4.3 | Discuss uncertainty from the small dataset | Wilson CI 85.8–99.5 %, bootstrap CI for macro-F1, 2.8-point granularity, fold variance, selection optimism | [Report §6](docs/REPORT.md#6-discussion-of-metrics-and-uncertainty-task-4) |
+| 4.4 | Select the best model from held-out results and CV | Chosen on CV, confirmed on test, with a written argument for not re-ranking on a one-sample test difference | [Report §5.4](docs/REPORT.md#54-model-selection-why-logistic-regression-although-knn-k--7-scores-3636-on-test) |
+| ★ | *Interviewer may ask you to explain a misclassification* | Every error explained: probabilities, nearest neighbours, atypical features, logit drivers; reproducible sample file | [Report §7](docs/REPORT.md#7-error-analysis) · `examples/misclassified_test_sample_134.json` |
+</details>
+
+<details open>
+<summary><b>Task 5 · Model serialization and inference (10 marks)</b></summary>
+
+| # | Required | Delivered | Where |
+|---|---|---|---|
+| 5.1 | Save the full selected inference pipeline with joblib | Scaler + classifier in one object (4 KB), plus a model card | [`artifacts/model.joblib`](artifacts/model.joblib) · [`model_card.json`](artifacts/model_card.json) |
+| 5.2 | `predict.py` accepts 13 numeric measurements in the proper order | Positional, `--json` (list or named object) or `--csv` batch; `--list-features` | [`predict.py`](predict.py) |
+| 5.3 | Return the cultivar ID and class probabilities; validate shape and numeric types | Text or JSON output; rejects wrong count, non-numeric, NaN/∞, negative and boolean values (exit code 2); out-of-range units warning | `inference.validate_features()` · 17 tests |
+</details>
+
+<details open>
+<summary><b>Task 6 · README and reproducibility (5 marks)</b></summary>
+
+| # | Required | Delivered | Where |
+|---|---|---|---|
+| 6.1 | System requirements and dependency installation | Windows and macOS/Linux steps; pinned versions | [Quick start](#-quick-start) |
+| 6.2 | Exact commands to train and to make a new prediction | `python train.py` · `python predict.py …` | [Usage](#-usage) |
+| 6.3 | Dataset source, CV results, final metrics, decisions and known limitations | All in this README and the report | [Results](#-results) · [Decisions](#-design-decisions) · [Limitations](#-known-limitations) |
+</details>
+
+<details open>
+<summary><b>Special reasoning question · Bonus · Submission checklist</b></summary>
+
+| Item | Required | Delivered |
+|---|---|---|
+| **Special question** | How might the predicted class change if colour intensity is recorded on a very different scale? | A controlled two-scenario experiment and a written answer: [below](#-special-reasoning-question) · [Report §8](docs/REPORT.md#8-special-reasoning-question-colour-intensity-on-a-very-different-scale) |
+| **Bonus (+5)** | Working FastAPI `/predict` endpoint | `POST /predict`, `/predict/batch`, health, model card and metrics endpoints, Swagger docs and a web dashboard: [API](#-rest-api-bonus) |
+| **Code** | `train.py` or `training.ipynb`; `predict.py`; optional helpers | `train.py`, `predict.py`, the `src/wine_classifier/` package, and an executed notebook |
+| **Artifacts** | `model.joblib` with preprocessing, figures, model-comparison metrics | `artifacts/model.joblib`, 12 figures, `artifacts/metrics/` |
+| **Reproducibility** | `requirements.txt`, `README.md`, at least one valid example input | Pinned requirements, this README, and 7 example files in `examples/` |
+| **Delivery** | One ZIP or GitHub link; no personal, banking or medical records | This repository; public benchmark data only |
+</details>
+
+**Marking scheme:** EDA 15 · Preprocessing 10 · Model development 15 · Evaluation 15 · Inference and packaging 10 · Documentation 5 = **70** (+5 bonus).
+*"Working, understandable and defensible ML engineering is more valuable than an unusually high accuracy score."*
+
+---
+
+## 🧠 Research overview
+
+<p align="center"><img src="docs/images/mindmap.svg" alt="Research mind map: data, exploration, preprocessing, models, validation, evaluation, scaling study and deployment" width="100%"></p>
+
+<p align="center"><img src="docs/images/protocol.svg" alt="Leakage-safe evaluation protocol: one stratified split, five stratified folds with the scaler fitted on training folds, then refit and test once" width="100%"></p>
+
+<p align="center"><img src="docs/images/architecture.svg" alt="System architecture: data, core package, artifacts, interfaces and quality gates" width="100%"></p>
+
+<details>
+<summary><b>Web dashboard screenshot</b></summary>
+<p align="center"><img src="docs/images/dashboard.png" alt="Web dashboard of the wine cultivar classifier" width="860"></p>
+</details>
+
+---
+
 ## At a glance
+
 
 | | |
 |---|---|
@@ -34,17 +147,18 @@
 
 ## Contents
 
-1. [Quick start](#-quick-start)
-2. [Usage](#-usage)
-3. [Project structure](#-project-structure)
-4. [Methodology](#-methodology)
-5. [Results](#-results)
-6. [Special reasoning question](#-special-reasoning-question)
-7. [Assessment checklist](#-assessment-checklist)
-8. [Design decisions](#-design-decisions)
-9. [Known limitations](#-known-limitations)
-10. [Reproducibility](#-reproducibility)
-11. [AI assistance disclosure](#-ai-assistance-disclosure)
+1. [Assessment brief and how each task is answered](#-assessment-brief-and-how-each-task-is-answered)
+2. [Research overview](#-research-overview)
+3. [Quick start](#-quick-start)
+4. [Usage](#-usage)
+5. [Project structure](#-project-structure)
+6. [Methodology](#-methodology)
+7. [Results](#-results)
+8. [Special reasoning question](#-special-reasoning-question)
+9. [Design decisions](#-design-decisions)
+10. [Known limitations](#-known-limitations)
+11. [Reproducibility](#-reproducibility)
+12. [AI assistance disclosure](#-ai-assistance-disclosure)
 
 ---
 
@@ -343,31 +457,6 @@ The full table, including k = 9, 11, 21 and every unscaled k, is in [`artifacts/
 * **Without scaling (KNN):** distance is dominated by whichever feature has the largest units. Recording colour intensity ×1000 raises its share of squared distance from 0.004 % to **97.7 %**, so neighbours, and therefore predictions, are chosen by colour intensity alone. 12 of 36 test predictions change. Shrinking its units makes it invisible.
 * **With `StandardScaler` in the pipeline:** a *consistent* unit change (in training and inference) changes **zero** predictions, because z-scores do not depend on units.
 * **But a train/serve mismatch still breaks it:** if the model was trained on the documented units and inputs arrive ×10, every test wine is predicted as cultivar 2, the high-colour cultivar, and accuracy falls to **27.8 %**. Scaling cannot fix a units bug. That is why `predict.py` and the API **warn on out-of-range inputs**.
-
----
-
-## ✅ Assessment checklist
-
-| Task (marks) | Requirement | Where |
-|---|---|---|
-| **1. EDA (15)** | First 10 rows, size, target names | [notebook §1](notebooks/01_exploration_and_results.ipynb), `eda_summary.json` |
-| | Missing values, duplicates, balance | `eda.overview()`, Fig. 1 |
-| | Distributions of 3 features + correlation heatmap | Figs. 2, 3 |
-| | Discriminating features + two observations | Fig. 5, [REPORT §3](docs/REPORT.md#3-exploratory-data-analysis-task-1) |
-| **2. Preprocessing (10)** | 80/20 stratified split, `random_state=42` | `data.split_dataset()` |
-| | Standardise inside `Pipeline`, justify KNN scale-sensitivity | `models.build_pipeline()`, [REPORT §4.1](docs/REPORT.md#41-leakage-safe-preprocessing-task-2) |
-| | Transform fitted only on training folds | `test_scaler_is_fit_on_training_fold_only` |
-| **3. Models (15)** | Baseline + both classifiers | `models.candidate_models()` |
-| | ≥ 2 values of `n_neighbors` | 8 values: 1 to 21 |
-| | 5-fold `StratifiedKFold(shuffle=True, random_state=42)` | `evaluation.stratified_cv()`, Figs. 7, 8 |
-| **4. Evaluation (15)** | Accuracy, per-class P/R, macro-F1, labelled 3×3 CM | `test_metrics.json`, Figs. 9, 10 |
-| | Macro-F1 vs accuracy; small-data uncertainty | [REPORT §6](docs/REPORT.md#6-discussion-of-metrics-and-uncertainty-task-4) |
-| | Select best using held-out + CV | [REPORT §5.4](docs/REPORT.md#54-model-selection-why-logistic-regression-although-knn-k--7-scores-3636-on-test) |
-| **5. Inference (10)** | Full pipeline saved with joblib | `artifacts/model.joblib` |
-| | `predict.py` with 13 ordered values, ID + probabilities, shape/type validation | `predict.py`, `inference.validate_features()` |
-| **6. README (5)** | Requirements, install, exact commands, data source, CV + final metrics, decisions, limitations | this file |
-| **Special question** | Colour intensity on a different scale | [above](#-special-reasoning-question), [REPORT §8](docs/REPORT.md#8-special-reasoning-question-colour-intensity-on-a-very-different-scale) |
-| **Bonus (+5)** | FastAPI `/predict` | `api/main.py`, `tests/test_api.py` |
 
 ---
 
