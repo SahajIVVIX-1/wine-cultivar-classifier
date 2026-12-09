@@ -112,7 +112,7 @@ def validate_features(values: Sequence | Mapping) -> np.ndarray:
 
 
 def range_warnings(x: np.ndarray, card: dict | None = None, tolerance: float = 0.5) -> list[str]:
-    """Flag values far outside the training range (likely unit errors, see REPORT §7).
+    """Flag values far outside the training range (likely unit errors, see REPORT §8).
 
     A value is flagged when it lies more than ``tolerance`` x (training range) beyond the
     observed min/max. The prediction is still returned; the warning makes the risk visible.

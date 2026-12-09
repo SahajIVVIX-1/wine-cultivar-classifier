@@ -105,7 +105,7 @@
       <rect class="box" width="218" height="74" rx="10" stroke="#C94A72" stroke-width="1.8"/>
       <text class="mono" x="16" y="26">model.joblib</text>
       <text class="bs" x="16" y="46">StandardScaler → LogisticRegression</text>
-      <text class="bs" x="16" y="63">4 KB · fitted on 142 rows</text>
+      <text class="bs" x="16" y="63">≈ 2 KB · fitted on 142 rows</text>
     </g>
     <g transform="translate(660,236)">
       <rect class="box" width="218" height="66" rx="10"/>
@@ -189,7 +189,7 @@
       <g transform="translate(236,46)"><rect width="200" height="48" rx="10" fill="#FFFFFF" fill-opacity="0.08"/><text x="14" y="21" class="bt wt">Ruff lint + format</text><text x="14" y="38" class="bs" style="fill:#AEB9D6">pyflakes · isort · bugbear</text></g>
       <g transform="translate(452,46)"><rect width="200" height="48" rx="10" fill="#FFFFFF" fill-opacity="0.08"/><text x="14" y="21" class="bt wt">make all</text><text x="14" y="38" class="bs" style="fill:#AEB9D6">train → test → lint in one step</text></g>
       <g transform="translate(668,46)"><rect width="200" height="48" rx="10" fill="#FFFFFF" fill-opacity="0.08"/><text x="14" y="21" class="bt wt">Docker image</text><text x="14" y="38" class="bs" style="fill:#AEB9D6">python:3.12-slim · non-root</text></g>
-      <g transform="translate(884,46)"><rect width="240" height="48" rx="10" fill="#FFFFFF" fill-opacity="0.08"/><text x="14" y="21" class="bt wt">Deterministic run</text><text x="14" y="38" class="bs" style="fill:#AEB9D6">seed 42 · pinned versions · ~20 s</text></g>
+      <g transform="translate(884,46)"><rect width="240" height="48" rx="10" fill="#FFFFFF" fill-opacity="0.08"/><text x="14" y="21" class="bt wt">Deterministic run</text><text x="14" y="38" class="bs" style="fill:#AEB9D6">seed 42 · pinned versions · ~16 s</text></g>
     </g>
   </g>
 </svg>

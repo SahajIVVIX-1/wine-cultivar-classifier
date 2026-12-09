@@ -80,14 +80,16 @@ def main() -> None:
     ) as fh:
         fh.write(html)
         tmp = Path(fh.name)
+    profile = Path(tempfile.mkdtemp(prefix="report-pdf-"))
     try:
         subprocess.run(
             [
                 find_browser(),
                 "--headless=new",
                 "--disable-gpu",
+                f"--user-data-dir={profile}",
                 "--no-pdf-header-footer",
-                f"--print-to-pdf={OUT}",
+                f"--print-to-pdf={profile / 'report.pdf'}",
                 tmp.as_uri(),
             ],
             check=True,
@@ -96,6 +98,16 @@ def main() -> None:
         )
     finally:
         tmp.unlink(missing_ok=True)
+    built = profile / "report.pdf"
+    if not built.exists():
+        shutil.rmtree(profile, ignore_errors=True)
+        sys.exit("PDF was not written: check that Chrome or Edge can run headless.")
+    try:
+        shutil.copyfile(built, OUT)
+    except PermissionError:
+        sys.exit(f"{OUT} is open in another program. Close it and run this script again.")
+    finally:
+        shutil.rmtree(profile, ignore_errors=True)
     print(f"wrote {OUT.relative_to(ROOT)} ({OUT.stat().st_size / 1024:.0f} KB)")
 
 
