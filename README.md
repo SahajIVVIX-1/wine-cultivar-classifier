@@ -11,7 +11,7 @@
 ![Code style](https://img.shields.io/badge/code%20style-ruff-D7FF64)
 ![License](https://img.shields.io/badge/license-MIT-blue)
 
-**[Technical report](docs/REPORT.md)** &nbsp;·&nbsp; **[PDF](docs/REPORT.pdf)** &nbsp;·&nbsp; **[Notebook](notebooks/01_exploration_and_results.ipynb)** &nbsp;·&nbsp; **[Results tables](artifacts/metrics/RESULTS.md)** &nbsp;·&nbsp; **[Assessment compliance](#1-assessment-brief-and-compliance)**
+**[Download v1.0.0](https://github.com/SahajIVVIX-1/wine-cultivar-classifier/releases/tag/v1.0.0)** &nbsp;·&nbsp; **[Technical report](docs/REPORT.md)** &nbsp;·&nbsp; **[PDF](docs/REPORT.pdf)** &nbsp;·&nbsp; **[Notebook](notebooks/01_exploration_and_results.ipynb)** &nbsp;·&nbsp; **[Results tables](artifacts/metrics/RESULTS.md)** &nbsp;·&nbsp; **[Assessment compliance](#1-assessment-brief-and-compliance)**
 
 </div>
 
