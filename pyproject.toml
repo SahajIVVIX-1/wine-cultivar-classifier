@@ -46,5 +46,6 @@ ignore = ["N803", "N806"]  # X / X_train are conventional ML names
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["."]
 addopts = "-q"
 filterwarnings = ["ignore::DeprecationWarning:fastapi.testclient", "ignore:Using `httpx`"]
