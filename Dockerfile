@@ -3,6 +3,8 @@
 #   docker run --rm -p 8000:8000 wine-classifier      ->  http://localhost:8000
 FROM python:3.12-slim
 
+LABEL org.opencontainers.image.title="wine-cultivar-classifier"       org.opencontainers.image.description="Wine cultivar classifier: FastAPI /predict service and web dashboard (scikit-learn pipeline)"       org.opencontainers.image.source="https://github.com/SahajIVVIX-1/wine-cultivar-classifier"       org.opencontainers.image.version="1.0.0"       org.opencontainers.image.licenses="MIT"
+
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 MPLBACKEND=Agg
 WORKDIR /app
 
