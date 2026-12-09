@@ -133,7 +133,7 @@ FastAPI service and a web dashboard.
 
 | # | Requirement | Delivered | Evidence |
 |---|---|---|---|
-| 5.1 | Save the full selected inference pipeline with joblib | Scaler and classifier in one object (about 2 KB), with a JSON model card | [`model.joblib`](artifacts/model.joblib) · [`model_card.json`](artifacts/model_card.json) |
+| 5.1 | Save the full selected inference pipeline with joblib | Scaler and classifier in one object (about 2 KB), with a JSON model card. Also exported to verified `.safetensors` and `.onnx` | [`model.joblib`](artifacts/model.joblib) · [`model_card.json`](artifacts/model_card.json) |
 | 5.2 | `predict.py` accepts 13 numeric measurements in the documented order | Positional values, `--json` (a list or a name-to-value object) or `--csv` batches | [`predict.py`](predict.py) |
 | 5.3 | Return the cultivar ID and class probabilities; validate shape and numeric types | Text or JSON output. Rejects a wrong count and non-numeric, boolean, NaN, infinite or negative values (exit code 2). Warns on out-of-range units | `inference.validate_features()` · 17 tests |
 
@@ -156,7 +156,7 @@ FastAPI service and a web dashboard.
 | Item | Requirement | Delivered |
 |---|---|---|
 | Special question | How might the predicted class change if colour intensity is recorded on a very different scale? | A controlled two-scenario experiment and a written answer: [§7](#7-special-reasoning-question) |
-| REST API | A working FastAPI `/predict` endpoint | `POST /predict`, `/predict/batch`, metadata endpoints, Swagger UI and a dashboard: [§4.3](#43-rest-api) |
+| REST API | A working FastAPI `/predict` endpoint | `POST /predict`, `/predict/batch`, metadata endpoints, Swagger UI and a dashboard: [§4.4](#44-rest-api) |
 | Code | `train.py` or a notebook; `predict.py`; helpers | `train.py`, `predict.py`, the `src/wine_classifier/` package and an executed notebook |
 | Artifacts | `model.joblib` with preprocessing; figures; model-comparison metrics | `artifacts/model.joblib`, 12 figures, `artifacts/metrics/` |
 | Reproducibility | `requirements.txt`, `README.md`, at least one valid example input | Pinned requirements, this README, 7 example files in `examples/` |
@@ -314,7 +314,36 @@ A value far outside the training range is accepted but returned with a **units w
 | `2` | Invalid input. The message names the failing value |
 | `3` | Model file not found. Run `python train.py` |
 
-### 4.3 REST API
+### 4.3 Portable model formats
+
+Besides `model.joblib`, the trained model is exported in two formats that do not require scikit-learn or pickle.
+`python scripts/export_model.py` writes both and checks them against the original pipeline on all 178 samples
+(identical predicted classes; probability differences of 0 for safetensors and under 1 × 10⁻⁶ for ONNX).
+
+| File | Format | Use |
+|---|---|---|
+| `artifacts/model.safetensors` | Named tensors: `scaler.mean`, `scaler.scale`, `classifier.coef`, `classifier.intercept`, `classifier.classes`, with feature order and class labels in the metadata | Safe to load from any source. Inference is a few lines of NumPy (below) |
+| `artifacts/model.onnx` | ONNX graph of the full pipeline (opset 17), input `float32[N, 13]` | ONNX Runtime in Python, C++, C#, Java or JavaScript |
+
+```python
+import numpy as np
+from safetensors.numpy import load_file
+
+t = load_file("artifacts/model.safetensors")
+x = np.array([[13.2, 1.78, 2.14, 11.2, 100, 2.65, 2.76, 0.26, 1.28, 4.38, 1.05, 3.40, 1050]])
+logits = ((x - t["scaler.mean"]) / t["scaler.scale"]) @ t["classifier.coef"].T + t["classifier.intercept"]
+p = np.exp(logits - logits.max(1, keepdims=True)); p /= p.sum(1, keepdims=True)
+print(t["classifier.classes"][p.argmax(1)], p.round(3))
+```
+
+```python
+import numpy as np, onnxruntime as ort
+
+sess = ort.InferenceSession("artifacts/model.onnx")
+label, proba = sess.run(None, {sess.get_inputs()[0].name: x.astype(np.float32)})
+```
+
+### 4.4 REST API
 
 ```bash
 uvicorn api.main:app --reload
@@ -350,7 +379,7 @@ curl -X POST http://127.0.0.1:8000/predict \
 
 Requests are validated with Pydantic. A missing, extra, negative, non-finite or non-numeric field returns **HTTP 422** with a message naming the field.
 
-### 4.4 Web dashboard
+### 4.5 Web dashboard
 
 With the API running, open **http://127.0.0.1:8000**. The single-page dashboard (plain HTML, CSS and JavaScript, light and dark
 themes, keyboard accessible) provides live prediction with probability bars and warnings, one-click loading of real test samples,
@@ -361,7 +390,7 @@ CV and test results with an interactive confusion matrix, and the exploration, s
 <p align="center"><img src="docs/images/dashboard.png" alt="Web dashboard of the wine cultivar classifier" width="860"></p>
 </details>
 
-### 4.5 Docker
+### 4.6 Docker
 
 ```bash
 docker build -t wine-classifier .
@@ -370,12 +399,13 @@ docker run --rm -p 8000:8000 wine-classifier    # trains during the build, serve
 
 The image is based on `python:3.12-slim` and runs as a non-root user.
 
-### 4.6 Make targets
+### 4.7 Make targets
 
 | Command | Action |
 |---|---|
 | `make install` | Install runtime and development dependencies |
 | `make train` | Run the full experiment |
+| `make export` | Export the model to `.safetensors` and `.onnx`, verified against the original |
 | `make predict` | Predict the bundled example |
 | `make serve` | Start the API and dashboard |
 | `make test` | Run the test suite |
@@ -548,7 +578,9 @@ wine-cultivar-classifier/
 │   ├── schemas.py              Pydantic request and response models
 │   └── static/                 Dashboard (HTML, CSS, JavaScript)
 ├── artifacts/
-│   ├── model.joblib            Serialised selected pipeline
+│   ├── model.joblib            Serialised selected pipeline (scikit-learn)
+│   ├── model.safetensors       The same parameters as named tensors (no pickle)
+│   ├── model.onnx              The same pipeline as an ONNX graph
 │   ├── model_card.json         Model metadata
 │   ├── figures/                12 figures
 │   └── metrics/                RESULTS.md and JSON/CSV results

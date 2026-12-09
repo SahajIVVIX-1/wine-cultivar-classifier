@@ -820,6 +820,8 @@ A unit test covers this case.
 | File | Contents |
 |---|---|
 | `artifacts/model.joblib` | The complete fitted `Pipeline(StandardScaler → LogisticRegression)`, saved with `joblib.dump(..., compress=3)`. About 2 KB |
+| `artifacts/model.safetensors` | The same learned parameters as named tensors (scaler mean and scale, weights, intercepts, classes), with the feature order and class labels as metadata. Loads without pickle or scikit-learn. Reproduces the joblib probabilities exactly on all 178 samples |
+| `artifacts/model.onnx` | The complete pipeline as an ONNX graph (opset 17) for ONNX Runtime. Same predicted class on all 178 samples; probabilities within 1 × 10⁻⁶ |
 | `artifacts/model_card.json` | Model name and parameters, pipeline steps, feature order, class labels, training ranges (min, max, mean, SD per feature), CV and test metrics, protocol and library versions |
 
 Saving the *whole* pipeline means a client can never forget to scale or scale with the wrong statistics. The scaler's μ and σ travel
