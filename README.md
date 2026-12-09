@@ -94,11 +94,9 @@ FastAPI service and a web dashboard.
 | **Validation**<br>5-fold stratified CV on training data; preprocessing kept inside CV | `StratifiedKFold(5, shuffle=True, random_state=42)`. The scaler is a `Pipeline` step, refitted in every fold.<br>📄 [`evaluation.py`](src/wine_classifier/evaluation.py) · 🧪 `test_scaler_is_fit_on_training_fold_only` |
 | **Integrity**<br>Cite external work; disclose AI assistance | Sources cited in the report; disclosure in [§14](#14-ai-assistance-disclosure).<br>📄 [Report references](docs/REPORT.md#references) |
 
-### 1.3 Task-by-task compliance
-
 ---
 
-#### Task 1 · Data exploration
+### Task 1 · Data exploration
 
 > **Goal:** understand the data before modelling: its size, quality, balance, distributions and which features separate the cultivars.
 
@@ -111,7 +109,7 @@ FastAPI service and a web dashboard.
 
 ---
 
-#### Task 2 · Preprocessing and split
+### Task 2 · Preprocessing and split
 
 > **Goal:** prepare the data so that no information from validation or test data leaks into training.
 
@@ -123,7 +121,7 @@ FastAPI service and a web dashboard.
 
 ---
 
-#### Task 3 · Model development and cross-validation
+### Task 3 · Model development and cross-validation
 
 > **Goal:** compare a baseline with logistic regression and KNN under one fair, repeatable validation protocol.
 
@@ -135,7 +133,7 @@ FastAPI service and a web dashboard.
 
 ---
 
-#### Task 4 · Evaluation and error analysis
+### Task 4 · Evaluation and error analysis
 
 > **Goal:** measure performance honestly on held-out data, explain the metrics and their uncertainty, and justify the final model.
 
@@ -149,7 +147,7 @@ FastAPI service and a web dashboard.
 
 ---
 
-#### Task 5 · Model serialisation and inference
+### Task 5 · Model serialisation and inference
 
 > **Goal:** ship the exact evaluated pipeline with a safe, validated way to make predictions.
 
@@ -161,7 +159,7 @@ FastAPI service and a web dashboard.
 
 ---
 
-#### Task 6 · README and reproducibility
+### Task 6 · README and reproducibility
 
 > **Goal:** let anyone install, train and predict from this README alone.
 
@@ -173,19 +171,19 @@ FastAPI service and a web dashboard.
 
 ---
 
-#### Special reasoning question
+### Special reasoning question
 
 | Question | How it is addressed |
 |---|---|
 | How might the predicted class change if colour intensity is recorded on a very different scale? | A controlled experiment with two scenarios (consistent rescaling, and a units mismatch at prediction time) and a written answer.<br>📄 [§7](#7-special-reasoning-question) · [Report §8](docs/REPORT.md#8-special-reasoning-question-colour-intensity-on-a-very-different-scale) |
 
-#### REST API
+### REST API
 
 | Requirement | How it is addressed |
 |---|---|
 | A working FastAPI `/predict` endpoint | `POST /predict` and `/predict/batch`, metadata endpoints, Swagger UI and a web dashboard.<br>📄 [§4.4 REST API](#44-rest-api) |
 
-#### Submission deliverables
+### Submission deliverables
 
 | Deliverable | Location |
 |---|---|
