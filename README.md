@@ -71,98 +71,131 @@ FastAPI service and a web dashboard.
 > and on **the effect of feature scaling on distance-based models**. Deliver data exploration, a leakage-safe training workflow,
 > defensible evaluation, a serialised inference pipeline and a working prediction script.
 
-### Mandatory conditions
+### 1.1 Compliance summary
 
-| Condition | Requirement | How it is met | Evidence |
-|---|---|---|---|
-| Environment | Python 3.10 or later, standard open-source libraries, no GPU | Python 3.12 (above the minimum) with scikit-learn, pandas, SciPy and FastAPI. CPU only, about 16 s per run | [`requirements.txt`](requirements.txt) |
-| Data split | 80 % / 20 %, stratified, `random_state=42`. Test data used only for final evaluation | One call in `data.split_dataset()`. The test set is scored after the model is selected | [`data.py`](src/wine_classifier/data.py) · `test_split_is_80_20_stratified_and_deterministic` |
-| Validation | 5-fold stratified CV on training data. Fitted preprocessing kept inside CV | `StratifiedKFold(5, shuffle=True, random_state=42)`. The scaler is a `Pipeline` step, refitted per fold | [`evaluation.py`](src/wine_classifier/evaluation.py) · `test_scaler_is_fit_on_training_fold_only` |
-| Integrity | Cite external work and disclose AI assistance | References in the report. Disclosure in [§14](#14-ai-assistance-disclosure) | [Report, references](docs/REPORT.md#references) |
+| Task | Scope | Status | Details |
+|:---:|---|:---:|:---:|
+| **1** | Data exploration | ✅ Complete | [Task 1](#task-1--data-exploration) |
+| **2** | Preprocessing and split | ✅ Complete | [Task 2](#task-2--preprocessing-and-split) |
+| **3** | Model development and cross-validation | ✅ Complete | [Task 3](#task-3--model-development-and-cross-validation) |
+| **4** | Evaluation and error analysis | ✅ Complete | [Task 4](#task-4--evaluation-and-error-analysis) |
+| **5** | Model serialisation and inference | ✅ Complete | [Task 5](#task-5--model-serialisation-and-inference) |
+| **6** | README and reproducibility | ✅ Complete | [Task 6](#task-6--readme-and-reproducibility) |
+| — | Special reasoning question | ✅ Complete | [Special question](#special-reasoning-question) |
+| — | FastAPI `/predict` endpoint | ✅ Complete | [REST API](#rest-api) |
+| — | Submission deliverables | ✅ Complete | [Deliverables](#submission-deliverables) |
 
-### Task-by-task compliance
+### 1.2 Mandatory conditions
 
-<details open>
-<summary><b>Task 1 · Data exploration</b></summary>
+| Condition | How it is met |
+|---|---|
+| **Environment**<br>Python 3.10+, open-source libraries, no GPU | Python 3.12 with scikit-learn, pandas, SciPy and FastAPI. Runs on a CPU in about 16 s.<br>📄 [`requirements.txt`](requirements.txt) |
+| **Data split**<br>80/20, stratified, `random_state=42`; test data for final evaluation only | Split once in `data.split_dataset()`. The test set is scored only after the model is selected.<br>📄 [`data.py`](src/wine_classifier/data.py) · 🧪 `test_split_is_80_20_stratified_and_deterministic` |
+| **Validation**<br>5-fold stratified CV on training data; preprocessing kept inside CV | `StratifiedKFold(5, shuffle=True, random_state=42)`. The scaler is a `Pipeline` step, refitted in every fold.<br>📄 [`evaluation.py`](src/wine_classifier/evaluation.py) · 🧪 `test_scaler_is_fit_on_training_fold_only` |
+| **Integrity**<br>Cite external work; disclose AI assistance | Sources cited in the report; disclosure in [§14](#14-ai-assistance-disclosure).<br>📄 [Report references](docs/REPORT.md#references) |
 
-| # | Requirement | Delivered | Evidence |
-|---|---|---|---|
-| 1.1 | Load the data; show the first 10 rows, the data set size and the target names | 178 × 13; targets `class_0`, `class_1`, `class_2`; first 10 rows printed | [Notebook](notebooks/01_exploration_and_results.ipynb) · `eda_summary.json` · [Report §2.3](docs/REPORT.md#23-first-rows-task-11) |
-| 1.2 | Check missing values, duplicates and cultivar balance | 0 missing; 0 duplicate rows or feature vectors; 59 / 71 / 48 (ratio 1.48) | [Fig. 1](artifacts/figures/01_class_balance.png) · [Report §3.1](docs/REPORT.md#31-data-quality-task-12) |
-| 1.3 | Plot the distributions of three chemical features and a correlation heatmap | Class-conditional histograms with KDEs for proline, flavanoids and colour intensity; annotated Pearson heatmap | [Fig. 2](artifacts/figures/02_feature_distributions.png) · [Fig. 3](artifacts/figures/03_correlation_heatmap.png) |
-| 1.4 | Identify discriminating features and explain two observations | ANOVA F, Kruskal–Wallis H and η² for all 13 features (training split only), PCA, and two written observations | [Fig. 5–6](artifacts/figures/05_discriminative_power.png) · [Report §3.4–3.7](docs/REPORT.md#37-two-written-observations-task-14) |
+### 1.3 Task-by-task compliance
 
-</details>
+---
 
-<details open>
-<summary><b>Task 2 · Preprocessing and split</b></summary>
+#### Task 1 · Data exploration
 
-| # | Requirement | Delivered | Evidence |
-|---|---|---|---|
-| 2.1 | 80/20 stratified split with `random_state=42` | 142 training (47 / 57 / 38) and 36 test (12 / 14 / 10) samples, deterministic | `data.split_dataset()` · unit test |
-| 2.2 | Standardise inside a `Pipeline`; justify why KNN is scale-sensitive | `Pipeline([StandardScaler, classifier])` for every model. Measured: raw proline is 99.7 % of the squared distance | `models.build_pipeline()` · [Report §4.3](docs/REPORT.md#43-why-knn-is-scale-sensitive-task-22-justification) |
-| 2.3 | Learn transform parameters from training folds or training data only | The scaler is refitted in every fold; a test compares its μ and σ with the fold's own statistics | `test_scaler_is_fit_on_training_fold_only` |
+> **Goal:** understand the data before modelling: its size, quality, balance, distributions and which features separate the cultivars.
 
-</details>
+| Requirement | How it is addressed |
+|---|---|
+| **1.1** Load the data; show the first 10 rows, the size and the target names | 178 samples × 13 features; targets `class_0`, `class_1`, `class_2`; first 10 rows printed.<br>📄 [Notebook](notebooks/01_exploration_and_results.ipynb) · [`eda_summary.json`](artifacts/metrics/eda_summary.json) · [Report §2.3](docs/REPORT.md#23-first-rows-task-11) |
+| **1.2** Check missing values, duplicates and class balance | 0 missing values, 0 duplicate rows or feature vectors; classes 59 / 71 / 48 (max/min ratio 1.48, mild).<br>📊 [Fig. 1](artifacts/figures/01_class_balance.png) · 📄 [Report §3.1](docs/REPORT.md#31-data-quality-task-12) |
+| **1.3** Plot three feature distributions and a correlation heatmap | Class-conditional histograms with KDEs for proline, flavanoids and colour intensity; annotated Pearson heatmap.<br>📊 [Fig. 2](artifacts/figures/02_feature_distributions.png) · [Fig. 3](artifacts/figures/03_correlation_heatmap.png) |
+| **1.4** Identify discriminating features; explain two observations | ANOVA F, Kruskal–Wallis H and η² for all 13 features (training split only) and PCA. Observations: (1) the discriminators are complementary; (2) the phenolics are collinear and scales differ about 2,500-fold.<br>📊 [Fig. 5](artifacts/figures/05_discriminative_power.png) · [Fig. 6](artifacts/figures/06_pca_projection.png) · 📄 [Report §3.7](docs/REPORT.md#37-two-written-observations-task-14) |
 
-<details open>
-<summary><b>Task 3 · Model development and cross-validation</b></summary>
+---
 
-| # | Requirement | Delivered | Evidence |
-|---|---|---|---|
-| 3.1 | Train the baseline and both classifiers | `DummyClassifier(most_frequent)`, `LogisticRegression`, `KNeighborsClassifier` | `models.candidate_models()` |
-| 3.2 | Evaluate at least two `n_neighbors` values with training-data CV | Eight values, k ∈ {1, 3, 5, 7, 9, 11, 15, 21}, plus an unscaled ablation of each | [Fig. 7](artifacts/figures/07_knn_k_and_scaling.png) |
-| 3.3 | 5-fold `StratifiedKFold(shuffle=True, random_state=42)`; compare scores | All 18 configurations on identical folds; mean ± SD of six metrics; nested CV, repeated CV and paired Wilcoxon tests | [Fig. 8](artifacts/figures/08_cv_model_comparison.png) · [`cv_results.csv`](artifacts/metrics/cv_results.csv) |
+#### Task 2 · Preprocessing and split
 
-</details>
+> **Goal:** prepare the data so that no information from validation or test data leaks into training.
 
-<details open>
-<summary><b>Task 4 · Evaluation and error analysis</b></summary>
+| Requirement | How it is addressed |
+|---|---|
+| **2.1** 80/20 stratified split with `random_state=42` | 142 training samples (47 / 57 / 38) and 36 test samples (12 / 14 / 10); deterministic.<br>📄 `data.split_dataset()` · 🧪 unit test |
+| **2.2** Standardise inside a `Pipeline`; justify why KNN is scale-sensitive | Every model is `Pipeline([StandardScaler, classifier])`. KNN uses Euclidean distance, and in raw units proline supplies 99.7 % of it.<br>📄 `models.build_pipeline()` · [Report §4.3](docs/REPORT.md#43-why-knn-is-scale-sensitive-task-22-justification) |
+| **2.3** Learn transforms from training folds only | The scaler is refitted in each CV fold; a test checks its mean and SD equal that fold's statistics.<br>🧪 `test_scaler_is_fit_on_training_fold_only` |
 
-| # | Requirement | Delivered | Evidence |
-|---|---|---|---|
-| 4.1 | Accuracy, per-class precision and recall, macro-F1, a labelled 3 × 3 confusion matrix | All of these, plus balanced accuracy, weighted F1, log-loss, ROC-AUC and 95 % intervals | [Fig. 9](artifacts/figures/09_confusion_matrix.png) · [`test_metrics.json`](artifacts/metrics/test_metrics.json) |
-| 4.2 | Explain macro-F1 and contrast it with accuracy | Equal-weight per-class F1 against frequency-weighted accuracy, illustrated by the baseline (0.389 accuracy, 0.187 macro-F1) | [Report §6.1](docs/REPORT.md#61-macro-f1-versus-accuracy-task-42) |
-| 4.3 | Discuss the uncertainty caused by the small data set | Wilson and bootstrap intervals, 2.8-point granularity, fold variance, selection optimism, statistical power | [Report §6.2](docs/REPORT.md#62-uncertainty-from-the-small-data-set-task-43) |
-| 4.4 | Select the best model using held-out results and CV | Selected on CV, confirmed on test, with a written argument against re-ranking on a one-sample difference | [Report §5.8](docs/REPORT.md#5-results) |
+---
 
-</details>
+#### Task 3 · Model development and cross-validation
 
-<details open>
-<summary><b>Task 5 · Model serialisation and inference</b></summary>
+> **Goal:** compare a baseline with logistic regression and KNN under one fair, repeatable validation protocol.
 
-| # | Requirement | Delivered | Evidence |
-|---|---|---|---|
-| 5.1 | Save the full selected inference pipeline with joblib | Scaler and classifier in one object (about 2 KB), with a JSON model card. Also exported to verified `.safetensors` and `.onnx` | [`model.joblib`](artifacts/model.joblib) · [`model_card.json`](artifacts/model_card.json) |
-| 5.2 | `predict.py` accepts 13 numeric measurements in the documented order | Positional values, `--json` (a list or a name-to-value object) or `--csv` batches | [`predict.py`](predict.py) |
-| 5.3 | Return the cultivar ID and class probabilities; validate shape and numeric types | Text or JSON output. Rejects a wrong count and non-numeric, boolean, NaN, infinite or negative values (exit code 2). Warns on out-of-range units | `inference.validate_features()` · 17 tests |
+| Requirement | How it is addressed |
+|---|---|
+| **3.1** Train the baseline and both classifiers | `DummyClassifier(most_frequent)`, `LogisticRegression` and `KNeighborsClassifier`.<br>📄 `models.candidate_models()` |
+| **3.2** Evaluate at least two `n_neighbors` values | Eight values, k ∈ {1, 3, 5, 7, 9, 11, 15, 21}, each also without scaling to measure its effect.<br>📊 [Fig. 7](artifacts/figures/07_knn_k_and_scaling.png) |
+| **3.3** 5-fold `StratifiedKFold(shuffle=True, random_state=42)`; compare scores | All 18 configurations on identical folds; mean ± SD of six metrics; nested CV, repeated CV and paired Wilcoxon tests.<br>📊 [Fig. 8](artifacts/figures/08_cv_model_comparison.png) · 📄 [`cv_results.csv`](artifacts/metrics/cv_results.csv) |
 
-</details>
+---
 
-<details open>
-<summary><b>Task 6 · README and reproducibility</b></summary>
+#### Task 4 · Evaluation and error analysis
 
-| # | Requirement | Delivered |
-|---|---|---|
-| 6.1 | System requirements and dependency installation | [§3 Getting started](#3-getting-started) |
-| 6.2 | Exact commands to train and to predict | [§4 Usage](#4-usage) |
-| 6.3 | Data source, CV results, final metrics, decisions and limitations | [§6](#6-results), [§10](#10-engineering-decisions), [§11](#11-limitations), [§12](#12-testing-and-reproducibility) |
+> **Goal:** measure performance honestly on held-out data, explain the metrics and their uncertainty, and justify the final model.
 
-</details>
+| Requirement | How it is addressed |
+|---|---|
+| **4.1** Accuracy, per-class precision and recall, macro-F1, labelled 3 × 3 confusion matrix | Accuracy 0.972, macro-F1 0.971, per-class precision/recall/F1 and the confusion matrix, plus balanced accuracy, log-loss, ROC-AUC and 95 % intervals.<br>📊 [Fig. 9](artifacts/figures/09_confusion_matrix.png) · 📄 [`test_metrics.json`](artifacts/metrics/test_metrics.json) |
+| **4.2** Explain macro-F1 versus accuracy | Macro-F1 weights every class equally; accuracy weights by class size. The baseline shows the gap: 0.389 accuracy but 0.187 macro-F1.<br>📄 [Report §6.1](docs/REPORT.md#61-macro-f1-versus-accuracy-task-42) |
+| **4.3** Discuss uncertainty from the small data set | Wilson and bootstrap intervals, 2.8-point granularity, fold variance, selection optimism and statistical power.<br>📄 [Report §6.2](docs/REPORT.md#62-uncertainty-from-the-small-data-set-task-43) |
+| **4.4** Select the best model using held-out results and CV | Logistic regression selected on CV and confirmed on the test set; a one-sample test difference is not used to re-rank.<br>📄 [§6.3](#63-why-logistic-regression-is-selected) · [Report §5](docs/REPORT.md#5-results) |
+| **Error analysis** | Every test and CV error explained with probabilities, nearest neighbours, atypical features and logit drivers.<br>📄 [§8](#8-error-analysis) · [Report §7](docs/REPORT.md#7-error-analysis) |
 
-<details open>
-<summary><b>Special question, API and deliverables</b></summary>
+---
 
-| Item | Requirement | Delivered |
-|---|---|---|
-| Special question | How might the predicted class change if colour intensity is recorded on a very different scale? | A controlled two-scenario experiment and a written answer: [§7](#7-special-reasoning-question) |
-| REST API | A working FastAPI `/predict` endpoint | `POST /predict`, `/predict/batch`, metadata endpoints, Swagger UI and a dashboard: [§4.4](#44-rest-api) |
-| Code | `train.py` or a notebook; `predict.py`; helpers | `train.py`, `predict.py`, the `src/wine_classifier/` package and an executed notebook |
-| Artifacts | `model.joblib` with preprocessing; figures; model-comparison metrics | `artifacts/model.joblib`, 12 figures, `artifacts/metrics/` |
-| Reproducibility | `requirements.txt`, `README.md`, at least one valid example input | Pinned requirements, this README, 7 example files in `examples/` |
-| Delivery | A ZIP or GitHub link; no personal, banking or medical data | This repository; public benchmark data only |
+#### Task 5 · Model serialisation and inference
 
-</details>
+> **Goal:** ship the exact evaluated pipeline with a safe, validated way to make predictions.
+
+| Requirement | How it is addressed |
+|---|---|
+| **5.1** Save the full inference pipeline with joblib | Scaler and classifier saved together in `model.joblib` (about 2 KB) with a JSON model card; also exported to verified `.safetensors` and `.onnx`.<br>📄 [`model.joblib`](artifacts/model.joblib) · [`model_card.json`](artifacts/model_card.json) |
+| **5.2** `predict.py` accepts 13 ordered numeric values | Positional values, `--json` (a list or a name-to-value object) or `--csv` batches.<br>📄 [`predict.py`](predict.py) |
+| **5.3** Return the cultivar ID and probabilities; validate shape and types | Text or JSON output. Rejects a wrong count and non-numeric, boolean, NaN, infinite or negative values (exit code 2); warns on out-of-range units.<br>📄 `inference.validate_features()` · 🧪 17 tests |
+
+---
+
+#### Task 6 · README and reproducibility
+
+> **Goal:** let anyone install, train and predict from this README alone.
+
+| Requirement | How it is addressed |
+|---|---|
+| **6.1** System requirements and installation | Requirements table and step-by-step setup for Windows, macOS and Linux.<br>📄 [§3 Getting started](#3-getting-started) |
+| **6.2** Exact commands to train and predict | `python train.py` and `python predict.py …`, with sample output.<br>📄 [§4 Usage](#4-usage) |
+| **6.3** Data source, CV results, final metrics, decisions and limitations | 📄 [§6 Results](#6-results) · [§10 Decisions](#10-engineering-decisions) · [§11 Limitations](#11-limitations) · [§12 Reproducibility](#12-testing-and-reproducibility) |
+
+---
+
+#### Special reasoning question
+
+| Question | How it is addressed |
+|---|---|
+| How might the predicted class change if colour intensity is recorded on a very different scale? | A controlled experiment with two scenarios (consistent rescaling, and a units mismatch at prediction time) and a written answer.<br>📄 [§7](#7-special-reasoning-question) · [Report §8](docs/REPORT.md#8-special-reasoning-question-colour-intensity-on-a-very-different-scale) |
+
+#### REST API
+
+| Requirement | How it is addressed |
+|---|---|
+| A working FastAPI `/predict` endpoint | `POST /predict` and `/predict/batch`, metadata endpoints, Swagger UI and a web dashboard.<br>📄 [§4.4 REST API](#44-rest-api) |
+
+#### Submission deliverables
+
+| Deliverable | Location |
+|---|---|
+| Training code | [`train.py`](train.py) and the [`src/wine_classifier/`](src/wine_classifier) package |
+| Prediction script | [`predict.py`](predict.py) |
+| Serialised pipeline | [`artifacts/model.joblib`](artifacts/model.joblib) (+ `.safetensors`, `.onnx`) |
+| Figures and metrics | [`artifacts/figures/`](artifacts/figures) (12 figures) · [`artifacts/metrics/`](artifacts/metrics) |
+| Dependencies | [`requirements.txt`](requirements.txt) |
+| Documentation | This README · [technical report](docs/REPORT.md) ([PDF](docs/REPORT.pdf)) · [notebook](notebooks/01_exploration_and_results.ipynb) |
+| Example inputs | [`examples/`](examples) (7 files) |
 
 ---
 
