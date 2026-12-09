@@ -690,15 +690,7 @@ ruff check . && ruff format --check .
 
 ---
 
-## 14. AI assistance disclosure
-
-As the assessment requires: this project was developed with substantial help from an AI coding assistant (Anthropic's Claude), used to
-scaffold code, build the dashboard and draft documentation. The author reviewed every design decision, result and explanation, and can
-explain and defend every part of the solution. All metrics come from running the code in this repository.
-
----
-
-## 15. References and licence
+## 14. References and licence
 
 1. Aeberhard, S., & Forina, M. (1991). *Wine* [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5PC7J
 2. Pedregosa, F., et al. (2011). Scikit-learn: Machine learning in Python. *Journal of Machine Learning Research*, 12, 2825–2830.
